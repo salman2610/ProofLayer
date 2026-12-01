@@ -1,1633 +1,726 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { 
-  ShieldCheck, 
-  Terminal, 
-  ExternalLink, 
-  Eye, 
-  Check, 
-  ArrowRight,
-  Lock,
-  ChevronRight,
-  FileCode,
-  Key,
-  Cpu,
-  LogIn,
-  Layers,
-  Sparkles,
-  ShieldAlert,
-  Server,
-  FileCheck2,
-  RefreshCw,
-  GitBranch,
-  CheckCircle2,
-  XCircle,
-  AlertCircle,
-  HelpCircle,
-  Copy,
-  Sliders,
-  FileText,
-  Database,
+import {
+  ArrowUpRight,
+  Play,
   Crosshair,
-  Code,
-  Circle,
-  Shield,
-  CheckCircle,
-  Share2,
-  FileSpreadsheet,
-  Clock
+  FlaskConical,
+  Layers,
+  ShieldCheck,
+  CheckCircle2,
+  CircleDashed,
+  AlertTriangle,
+  HelpCircle,
+  FileCode2,
+  Flame,
+  GitBranch,
+  Ticket,
+  KeyRound,
+  ShieldAlert
 } from 'lucide-react';
+
+import '../styles/cinematic-landing.css';
+import CinematicCursor from './landing/CinematicCursor.jsx';
+import HeroArtifact3D from './landing/HeroArtifact3D.jsx';
+import ProblemSection from './landing/ProblemSection.jsx';
+import WorkflowSection from './landing/WorkflowSection.jsx';
+import ProofStudioSection from './landing/ProofStudioSection.jsx';
+import IntegrationsSection from './landing/IntegrationsSection.jsx';
+import UseCasesSection from './landing/UseCasesSection.jsx';
+import ProductExperienceSection from './landing/ProductExperienceSection.jsx';
+import DeveloperExperienceSection from './landing/DeveloperExperienceSection.jsx';
+import { ScrambleEyebrow, KineticHeading, KineticCopy } from './landing/KineticText.jsx';
+import { usePrefersReducedMotion } from './landing/webglUtils.js';
+
+const TransformationScene3D = lazy(() => import('./landing/TransformationScene3D.jsx'));
+const CryptoTrustVisual3D = lazy(() => import('./landing/CryptoTrustVisual3D.jsx'));
+const FinalArtifact3D = lazy(() => import('./landing/FinalArtifact3D.jsx'));
 
 gsap.registerPlugin(ScrollTrigger);
 
-export default function PublicLandingPage({ 
-  onExploreDemo, 
-  onOpenAuth, 
+function SplitChars({ text, className = '' }) {
+  return (
+    <>
+      {text.split('').map((ch, idx) => (
+        <span key={`${ch}-${idx}`} className={`pl-hero-char ${className}`}>
+          {ch === ' ' ? '\u00A0' : ch}
+        </span>
+      ))}
+    </>
+  );
+}
+
+export default function PublicLandingPage({
+  onExploreDemo,
+  onOpenAuth,
   onOpenSampleProof,
   onNavigateTab,
   onLaunchScenario
 }) {
-  const containerRef = useRef(null);
-  const heroCardRef = useRef(null);
-  const ctaStackRef = useRef(null);
+  const rootRef = useRef(null);
+  const reducedMotion = usePrefersReducedMotion();
 
-  // 1. Hero Cockpit Interactive State
-  const [heroActiveTab, setHeroActiveTab] = useState('overview'); // 'overview' | 'evidence' | 'retest' | 'verification'
-  const [isHeroRetesting, setIsHeroRetesting] = useState(false);
-  const [heroRetestState, setHeroRetestState] = useState('passed'); // 'passed' | 'retesting'
-
-  // 2. Cryptographic Signature Verifier State
+  // Section 06 — Cryptographic Trust Interactive State
+  const [cryptoPhase, setCryptoPhase] = useState('verified'); // 'fragments' | 'hashing' | 'signing' | 'verified'
   const [isTampered, setIsTampered] = useState(false);
-  const [copiedCode, setCopiedCode] = useState(false);
-  const [cryptoVerificationStatus, setCryptoVerificationStatus] = useState(null); // null | 'valid' | 'invalid' | 'checking'
-  const [isVerifyingCrypto, setIsVerifyingCrypto] = useState(false);
+  const [digestDisplay, setDigestDisplay] = useState('c91a7b42f09d8e71b2a3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5');
 
-  // 3. Early Access Form State
-  const [formData, setFormData] = useState({ email: '', company: '', useCase: '' });
-  const [formSubmitted, setFormSubmitted] = useState(false);
-
-  // 4. Interactive Hero Re-test Simulation
-  const handleTriggerHeroRetest = () => {
-    if (isHeroRetesting) return;
-    setIsHeroRetesting(true);
-    setHeroRetestState('retesting');
-
-    const tl = gsap.timeline({
-      onComplete: () => {
-        setIsHeroRetesting(false);
-        setHeroRetestState('passed');
-        gsap.fromTo('#hero-result-badge', 
-          { scale: 0.7, opacity: 0 }, 
-          { scale: 1, opacity: 1, duration: 0.5, ease: 'back.out(2.2)' }
-        );
-      }
-    });
-
-    tl.to('#hero-retest-spinner', { rotation: 720, duration: 1.4, ease: 'power2.inOut' });
-  };
-
-  // 5. In-Browser Signature Verification
-  const handleVerifyRealSignature = async () => {
-    setIsVerifyingCrypto(true);
-    setCryptoVerificationStatus('checking');
-
-    try {
-      await new Promise(r => setTimeout(r, 600));
-      const isValid = !isTampered;
-      setCryptoVerificationStatus(isValid ? 'valid' : 'invalid');
-
-      if (isValid) {
-        gsap.fromTo('#signature-status-pill', 
-          { scale: 0.7, y: -8 }, 
-          { scale: 1, y: 0, duration: 0.5, ease: 'elastic.out(1.2, 0.4)' }
-        );
-      } else {
-        gsap.fromTo('#signature-status-pill', 
-          { x: -12 }, 
-          { x: 0, duration: 0.4, ease: 'power2.inOut' }
-        );
-      }
-    } catch {
-      setCryptoVerificationStatus(!isTampered ? 'valid' : 'invalid');
-    } finally {
-      setIsVerifyingCrypto(false);
-    }
-  };
-
-  const handleToggleTamperPayload = () => {
-    setIsTampered(prev => !prev);
-    setCryptoVerificationStatus(null);
-  };
-
-  const handleCopyCode = () => {
-    const code = `{
-  "finding_id": "FL-2026-092",
-  "result": "${isTampered ? 'Incomplete' : 'Fixed'}",
-  "tested_at": "2026-10-28T14:22:01Z",
-  "evidence": {
-    "request_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "response_hash": "1b4f0e985197199feb6dc4ebda735c3c5e5804a85d532d08a332917044189ee1"
-  },
-  "signature": "${isTampered ? 'tampered_invalid_sig_0000000000' : '893c52b904d9c0269f88c3a50284fb797d8e6a100650d03b0c309855db913282'}"
-}`;
-    navigator.clipboard?.writeText(code);
-    setCopiedCode(true);
-    setTimeout(() => setCopiedCode(false), 2000);
-  };
-
-  const handleEarlyAccessSubmit = (e) => {
-    e.preventDefault();
-    setFormSubmitted(true);
-    gsap.fromTo('#access-success-box', 
-      { scale: 0.85, opacity: 0, y: 20 }, 
-      { scale: 1, opacity: 1, y: 0, duration: 0.6, ease: 'back.out(2)' }
-    );
-  };
-
-  // 6. GSAP Orchestration: Comprehensive ScrollTrigger & Typographic Animations
+  // Ensure pure full-screen obsidian theme without legacy purple body bleed
   useEffect(() => {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) return;
+    document.body.classList.add('pl-cinematic-active');
+    return () => document.body.classList.remove('pl-cinematic-active');
+  }, []);
+
+  // Global GSAP Entrance + Scroll-Triggered Section Choreography + Magnetic CTAs
+  useEffect(() => {
+    if (reducedMotion || !rootRef.current) return;
 
     const ctx = gsap.context(() => {
-      // --- A. HERO ENTRANCE TYPOGRAPHIC ANIMATIONS ---
-      const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-
-      heroTl
-        .fromTo('.hero-eyebrow-tag', 
-          { opacity: 0, y: -20, letterSpacing: '0.28em' }, 
-          { opacity: 1, y: 0, letterSpacing: '0.14em', duration: 0.9, delay: 0.1 }
-        )
-        .fromTo('.hero-title-line span', 
-          { yPercent: 90, opacity: 0 }, 
-          { yPercent: 0, opacity: 1, stagger: 0.14, duration: 1.1, ease: 'power4.out' }, 
-          '-=0.6'
-        )
-        .fromTo('.hero-sub-description', 
-          { opacity: 0, y: 22 }, 
-          { opacity: 1, y: 0, duration: 0.8 }, 
-          '-=0.7'
-        )
-        .fromTo('.hero-btn-row .hero-anim-btn', 
-          { opacity: 0, y: 24, scale: 0.94 }, 
-          { opacity: 1, y: 0, scale: 1, stagger: 0.12, duration: 0.7, ease: 'back.out(1.8)' }, 
-          '-=0.6'
-        )
-        .fromTo('.hero-trust-bullets .trust-bullet-item', 
-          { opacity: 0, y: 14 }, 
-          { opacity: 1, y: 0, stagger: 0.1, duration: 0.6 }, 
-          '-=0.5'
-        )
-        .fromTo('#hero-cockpit-window', 
-          { opacity: 0, y: 60, scale: 0.93, rotationX: 10 }, 
-          { opacity: 1, y: 0, scale: 1, rotationX: 0, duration: 1.2, ease: 'expo.out' }, 
-          '-=0.9'
-        );
-
-      // --- B. CONTINUOUS GENTLE FLOATING ON COCKPIT WINDOW ---
-      gsap.to('#hero-cockpit-window', {
-        y: '+=6',
-        duration: 3.5,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut'
+      // 1. Hero kinetic entrance (starts immediately at t=0, clears props cleanly so never stuck invisible)
+      gsap.from('.pl-hero-char', {
+        y: 32,
+        rotateX: -28,
+        duration: 0.7,
+        stagger: 0.015,
+        ease: 'power3.out',
+        clearProps: 'transform'
       });
 
-      // --- C. 3D CARD TILT ON MOUSE MOVE ---
-      const cardEl = heroCardRef.current;
-      if (cardEl) {
-        const qRotY = gsap.quickTo(cardEl, 'rotationY', { duration: 0.6, ease: 'power2.out' });
-        const qRotX = gsap.quickTo(cardEl, 'rotationX', { duration: 0.6, ease: 'power2.out' });
-        const handleCardMouseMove = (e) => {
-          const rect = cardEl.getBoundingClientRect();
-          const cardX = e.clientX - rect.left - rect.width / 2;
-          const cardY = e.clientY - rect.top - rect.height / 2;
-          qRotY(cardX * 0.02);
-          qRotX(-cardY * 0.02);
-        };
-        const handleCardMouseLeave = () => {
-          qRotY(0);
-          qRotX(0);
-        };
-        cardEl.addEventListener('mousemove', handleCardMouseMove);
-        cardEl.addEventListener('mouseleave', handleCardMouseLeave);
-      }
+      gsap.from('.pl-hero-reveal', {
+        y: 20,
+        duration: 0.65,
+        stagger: 0.08,
+        delay: 0.15,
+        ease: 'power3.out',
+        clearProps: 'transform'
+      });
 
-      // --- D. SCROLL-TRIGGERED ANIMATIONS: SECTION BY SECTION ---
+      gsap.from('.pl-verdict-pill', {
+        y: 16,
+        duration: 0.55,
+        stagger: 0.07,
+        delay: 0.25,
+        ease: 'power2.out',
+        clearProps: 'transform'
+      });
 
-      // 1. Four Honest Outcomes
-      gsap.fromTo('#outcomes-frame', 
-        { opacity: 0, y: 40, scale: 0.97 }, 
-        {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          duration: 0.9,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: '#outcomes', start: 'top 85%' }
-        }
-      );
-
-      gsap.fromTo('.outcome-card-item', 
-        { opacity: 0, y: 45, rotateX: 15 }, 
-        {
-          opacity: 1,
-          y: 0,
-          rotateX: 0,
-          stagger: 0.12,
-          duration: 0.85,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: '#outcomes', start: 'top 80%' }
-        }
-      );
-
-      gsap.fromTo('.outcome-icon-circle', 
-        { scale: 0, rotate: -45 }, 
-        {
-          scale: 1,
-          rotate: 0,
-          stagger: 0.12,
-          duration: 0.7,
-          ease: 'back.out(2.5)',
-          scrollTrigger: { trigger: '#outcomes', start: 'top 80%' }
-        }
-      );
-
-      // 2. Deterministic Verification / Invariant Specifications
-      gsap.fromTo('#invariants-left-copy', 
-        { opacity: 0, x: -45 }, 
-        {
-          opacity: 1,
-          x: 0,
-          duration: 0.9,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: '#invariants', start: 'top 82%' }
-        }
-      );
-
-      gsap.fromTo('.spec-feature-card', 
-        { opacity: 0, x: 50 }, 
-        {
-          opacity: 1,
-          x: 0,
-          stagger: 0.15,
-          duration: 0.85,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: '#invariants', start: 'top 82%' }
-        }
-      );
-
-      gsap.fromTo('.spec-icon-box', 
-        { scale: 0, rotate: 25 }, 
-        {
-          scale: 1,
-          rotate: 0,
-          stagger: 0.15,
-          duration: 0.7,
-          ease: 'back.out(2)',
-          scrollTrigger: { trigger: '#invariants', start: 'top 80%' }
-        }
-      );
-
-      // 3. Workflow 5-Step Stepper with Scrubbed Connector Fill
-      gsap.fromTo('.workflow-header-group', 
-        { opacity: 0, y: 30 }, 
-        {
-          opacity: 1,
-          y: 0,
+      // 2. Scroll-triggered kinetic reveals on every section headline & major panel
+      gsap.utils.toArray('.pl-section .pl-display-serif').forEach((el) => {
+        gsap.from(el, {
+          y: 36,
           duration: 0.8,
           ease: 'power3.out',
-          scrollTrigger: { trigger: '#workflow', start: 'top 85%' }
-        }
-      );
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 86%',
+            once: true
+          }
+        });
+      });
 
-      gsap.fromTo('#workflow-connector-line', 
-        { scaleX: 0 }, 
+      gsap.utils.toArray('.pl-section .pl-eyebrow').forEach((el) => {
+        gsap.from(el, {
+          x: -22,
+          duration: 0.6,
+          ease: 'power2.out',
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 88%',
+            once: true
+          }
+        });
+      });
+
+      // 2b. Rich staggered scroll-triggered reveals across EVERY section's interactive surfaces
+      const animateGroup = (selector, fromVars, triggerSelector) => {
+        const els = gsap.utils.toArray(selector);
+        if (!els.length) return;
+        gsap.from(els, {
+          ...fromVars,
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: triggerSelector || els[0],
+            start: 'top 84%',
+            once: true
+          }
+        });
+      };
+
+      animateGroup('#problem .pl-problem-stage', { y: 40, opacity: 0.15, duration: 0.75, ease: 'power3.out' }, '#problem .pl-problem-stage');
+      animateGroup('#problem .pl-http-panel', { y: 24, stagger: 0.12, duration: 0.65, ease: 'power3.out' }, '#problem .pl-problem-panels');
+      animateGroup('#problem .pl-problem-statement', { y: 28, scale: 0.97, duration: 0.75, ease: 'power3.out' }, '#problem .pl-problem-statement');
+
+      animateGroup('#workflow .pl-workflow-node-btn', { y: 24, opacity: 0.2, stagger: 0.07, duration: 0.55, ease: 'power3.out' }, '#workflow .pl-workflow-progress-bar');
+      animateGroup('#workflow .pl-workflow-stage-canvas', { y: 36, opacity: 0.2, duration: 0.75, ease: 'power3.out' }, '#workflow .pl-workflow-stage-canvas');
+
+      animateGroup('#proof-studio .pl-studio-shell', { y: 42, opacity: 0.15, duration: 0.8, ease: 'power3.out' }, '#proof-studio .pl-studio-shell');
+
+      animateGroup('#cryptographic-trust .pl-crypto-canvas-box', { x: -30, opacity: 0.2, duration: 0.8, ease: 'power3.out' }, '#cryptographic-trust .pl-crypto-grid');
+      animateGroup('#cryptographic-trust .pl-crypto-panel', { x: 30, opacity: 0.2, duration: 0.8, ease: 'power3.out' }, '#cryptographic-trust .pl-crypto-grid');
+      animateGroup('#cryptographic-trust .pl-hash-box', { y: 18, stagger: 0.09, duration: 0.55, ease: 'power2.out' }, '#cryptographic-trust .pl-crypto-panel');
+
+      animateGroup('#integrations .pl-ecosystem-stage', { scale: 0.96, opacity: 0.2, duration: 0.8, ease: 'power3.out' }, '#integrations .pl-integrations-layout');
+      animateGroup('#integrations .pl-integration-node', { scale: 0.75, opacity: 0.1, stagger: 0.07, duration: 0.55, ease: 'back.out(1.6)' }, '#integrations .pl-ecosystem-stage');
+
+      animateGroup('#use-cases .pl-usecase-tab', { y: 16, stagger: 0.06, duration: 0.5, ease: 'power2.out' }, '#use-cases .pl-usecases-tabs');
+      animateGroup('#use-cases .pl-usecase-showcase', { y: 34, opacity: 0.2, duration: 0.75, ease: 'power3.out' }, '#use-cases .pl-usecase-showcase');
+
+      animateGroup('#product-experience .pl-product-nav-item', { x: -24, stagger: 0.08, duration: 0.55, ease: 'power2.out' }, '#product-experience .pl-product-showcase-grid');
+      animateGroup('#product-experience .pl-tilt-card', { y: 36, rotateX: 8, opacity: 0.2, duration: 0.85, ease: 'power3.out' }, '#product-experience .pl-product-showcase-grid');
+
+      animateGroup('#developers .pl-cmd-chip', { x: -22, stagger: 0.08, duration: 0.55, ease: 'power2.out' }, '#developers .pl-dev-grid');
+      animateGroup('#developers .pl-terminal-window', { y: 34, opacity: 0.2, duration: 0.8, ease: 'power3.out' }, '#developers .pl-dev-grid');
+
+      animateGroup('.pl-footer-grid > div', { y: 22, stagger: 0.07, duration: 0.6, ease: 'power2.out' }, '.pl-footer-grid');
+
+      // 3. Final scene kinetic typography scrub
+      gsap.fromTo(
+        '.pl-final-headline',
+        { letterSpacing: '0.06em', scale: 0.94 },
         {
-          scaleX: 1,
-          transformOrigin: 'left center',
+          letterSpacing: '-0.02em',
+          scale: 1,
           ease: 'none',
-          scrollTrigger: { 
-            trigger: '#workflow', 
-            start: 'top 75%', 
-            end: 'bottom 80%', 
-            scrub: 0.5 
+          scrollTrigger: {
+            trigger: '#final-cta',
+            start: 'top 85%',
+            end: 'center center',
+            scrub: 0.5
           }
         }
       );
+    }, rootRef);
 
-      gsap.fromTo('.workflow-step-node', 
-        { opacity: 0, y: 35 }, 
-        {
-          opacity: 1,
-          y: 0,
-          stagger: 0.14,
-          duration: 0.8,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: '#workflow', start: 'top 78%' }
-        }
-      );
+    // 4. Magnetic hover pull on primary lime & ghost CTA buttons
+    const magneticBtns = rootRef.current.querySelectorAll('.pl-btn-lime, .pl-btn-ghost');
+    const cleanups = [];
+    magneticBtns.forEach((btn) => {
+      const onMove = (e) => {
+        const rect = btn.getBoundingClientRect();
+        const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.18;
+        const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.22;
+        gsap.to(btn, { x: dx, y: dy, duration: 0.28, ease: 'power2.out' });
+      };
+      const onLeave = () => {
+        gsap.to(btn, { x: 0, y: 0, duration: 0.45, ease: 'elastic.out(1, 0.45)' });
+      };
+      btn.addEventListener('pointermove', onMove);
+      btn.addEventListener('pointerleave', onLeave);
+      cleanups.push(() => {
+        btn.removeEventListener('pointermove', onMove);
+        btn.removeEventListener('pointerleave', onLeave);
+      });
+    });
 
-      gsap.fromTo('.step-number-circle', 
-        { scale: 0.4, opacity: 0 }, 
-        {
-          scale: 1,
-          opacity: 1,
-          stagger: 0.14,
-          duration: 0.7,
-          ease: 'back.out(2.4)',
-          scrollTrigger: { trigger: '#workflow', start: 'top 78%' }
-        }
-      );
+    return () => {
+      ctx.revert();
+      cleanups.forEach((fn) => fn());
+    };
+  }, [reducedMotion]);
 
-      // 4. Tamper-Proof Cryptographic Signature Terminal
-      gsap.fromTo('#signature-terminal-col', 
-        { opacity: 0, x: -50, rotateY: 10 }, 
-        {
-          opacity: 1,
-          x: 0,
-          rotateY: 0,
-          duration: 1,
-          ease: 'expo.out',
-          scrollTrigger: { trigger: '#tamper-proof', start: 'top 82%' }
-        }
-      );
+  const scrollTo = (id) => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
 
-      gsap.fromTo('.code-line-numbers span', 
-        { opacity: 0 }, 
-        {
-          opacity: 1,
-          stagger: 0.05,
-          duration: 0.4,
-          ease: 'none',
-          scrollTrigger: { trigger: '#tamper-proof', start: 'top 78%' }
-        }
-      );
+  const handleRunCryptoSequence = () => {
+    setIsTampered(false);
+    setCryptoPhase('fragments');
+    const finalHash = 'c91a7b42f09d8e71b2a3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5';
+    const hex = '0123456789abcdef';
+    let ticks = 0;
+    const hashInterval = setInterval(() => {
+      ticks += 1;
+      const locked = Math.floor((ticks / 22) * finalHash.length);
+      const next = finalHash
+        .split('')
+        .map((ch, idx) => (idx < locked ? ch : hex[(ticks * 7 + idx * 3) % 16]))
+        .join('');
+      setDigestDisplay(next);
+      if (ticks >= 22) {
+        clearInterval(hashInterval);
+        setDigestDisplay(finalHash);
+      }
+    }, 80);
 
-      gsap.fromTo('#signature-right-copy', 
-        { opacity: 0, x: 50 }, 
-        {
-          opacity: 1,
-          x: 0,
-          duration: 1,
-          ease: 'expo.out',
-          scrollTrigger: { trigger: '#tamper-proof', start: 'top 82%' }
-        }
-      );
+    setTimeout(() => setCryptoPhase('hashing'), 550);
+    setTimeout(() => setCryptoPhase('signing'), 1150);
+    setTimeout(() => setCryptoPhase('verified'), 1800);
+  };
 
-      // 5. Built for Audit & Compliance
-      gsap.fromTo('#compliance-header-group', 
-        { opacity: 0, y: 30 }, 
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.8,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: '#compliance', start: 'top 85%' }
-        }
-      );
-
-      gsap.fromTo('.compliance-feature-box', 
-        { opacity: 0, y: 45 }, 
-        {
-          opacity: 1,
-          y: 0,
-          stagger: 0.12,
-          duration: 0.85,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: '#compliance', start: 'top 80%' }
-        }
-      );
-
-      gsap.fromTo('.compliance-icon-wrap', 
-        { scale: 0, rotate: -30 }, 
-        {
-          scale: 1,
-          rotate: 0,
-          stagger: 0.12,
-          duration: 0.7,
-          ease: 'back.out(2)',
-          scrollTrigger: { trigger: '#compliance', start: 'top 80%' }
-        }
-      );
-
-      // 6. Product Roadmap
-      gsap.fromTo('#roadmap-left-copy', 
-        { opacity: 0, x: -40 }, 
-        {
-          opacity: 1,
-          x: 0,
-          duration: 0.9,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: '#roadmap', start: 'top 82%' }
-        }
-      );
-
-      gsap.fromTo('.roadmap-column-card', 
-        { opacity: 0, y: 40 }, 
-        {
-          opacity: 1,
-          y: 0,
-          stagger: 0.16,
-          duration: 0.85,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: '#roadmap', start: 'top 82%' }
-        }
-      );
-
-      gsap.fromTo('.roadmap-items-list li', 
-        { opacity: 0, x: -16 }, 
-        {
-          opacity: 1,
-          x: 0,
-          stagger: 0.07,
-          duration: 0.5,
-          ease: 'power2.out',
-          scrollTrigger: { trigger: '#roadmap', start: 'top 75%' }
-        }
-      );
-
-      // 7. Built for Security Teams
-      gsap.fromTo('#security-teams-header', 
-        { opacity: 0, y: 30 }, 
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.8,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: '#security-teams', start: 'top 85%' }
-        }
-      );
-
-      gsap.fromTo('.persona-target-card', 
-        { opacity: 0, y: 40, scale: 0.96 }, 
-        {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          stagger: 0.12,
-          duration: 0.8,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: '#security-teams', start: 'top 80%' }
-        }
-      );
-
-      gsap.fromTo('.persona-icon-circle', 
-        { scale: 0, rotate: -40 }, 
-        {
-          scale: 1,
-          rotate: 0,
-          stagger: 0.12,
-          duration: 0.65,
-          ease: 'back.out(2.2)',
-          scrollTrigger: { trigger: '#security-teams', start: 'top 80%' }
-        }
-      );
-
-      // 8. CTA Big Frame & Fanned Stack
-      gsap.fromTo('#cta-main-frame', 
-        { opacity: 0, scale: 0.94, y: 40 }, 
-        {
-          opacity: 1,
-          scale: 1,
-          y: 0,
-          duration: 1,
-          ease: 'expo.out',
-          scrollTrigger: { trigger: '#access', start: 'top 82%' }
-        }
-      );
-
-      // Fanned cards fan out smoothly from center on enter
-      gsap.fromTo('.cta-fanned-card.card-front', 
-        { opacity: 0, y: 140, rotate: 0 }, 
-        {
-          opacity: 1,
-          y: 100,
-          rotate: -1,
-          duration: 0.8,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: '#access', start: 'top 75%' }
-        }
-      );
-
-      gsap.fromTo('.cta-fanned-card.card-middle', 
-        { opacity: 0, y: 100, rotate: 0, x: 0 }, 
-        {
-          opacity: 1,
-          y: 50,
-          rotate: 3,
-          x: 8,
-          duration: 0.8,
-          delay: 0.08,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: '#access', start: 'top 75%' }
-        }
-      );
-
-      gsap.fromTo('.cta-fanned-card.card-back', 
-        { opacity: 0, y: 50, rotate: 0, x: 0 }, 
-        {
-          opacity: 1,
-          y: 0,
-          rotate: -4,
-          x: -8,
-          duration: 0.8,
-          delay: 0.16,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: '#access', start: 'top 75%' }
-        }
-      );
-
-      // Form inputs stagger reveal
-      gsap.fromTo('.cta-field-group, .cta-submit-row', 
-        { opacity: 0, y: 20 }, 
-        {
-          opacity: 1,
-          y: 0,
-          stagger: 0.1,
-          duration: 0.65,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: '#access', start: 'top 72%' }
-        }
-      );
-
-      // 9. Footer Columns Reveal
-      gsap.fromTo('.footer-columns-grid > div', 
-        { opacity: 0, y: 30 }, 
-        {
-          opacity: 1,
-          y: 0,
-          stagger: 0.12,
-          duration: 0.8,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: '#footer', start: 'top 90%' }
-        }
-      );
-
-      gsap.fromTo('.author-attribution-box', 
-        { scale: 0.9, opacity: 0 }, 
-        {
-          scale: 1,
-          opacity: 1,
-          duration: 0.7,
-          ease: 'back.out(2)',
-          scrollTrigger: { trigger: '#footer', start: 'top 92%' }
-        }
-      );
-    }, containerRef);
-
-    return () => ctx.revert();
-  }, []);
+  const handleToggleTamper = () => {
+    setIsTampered((prev) => !prev);
+  };
 
   return (
-    <div className="prooflayer-exact-page" ref={containerRef}>
-      {/* =========================================================================
-          SECTION 1: HERO (EXACT SCREENSHOT LAYOUT & COPY)
-         ========================================================================= */}
-      <section className="prooflayer-hero-section" id="hero">
-        <div className="prooflayer-container hero-two-column-grid">
-          
-          {/* Left Column: Hero Copy & Actions */}
-          <div className="hero-left-col">
-            <div className="hero-eyebrow-tag">
-              <span>DETERMINISTIC PROOF FOR SECURITY FIXES</span>
+    <div ref={rootRef} className="pl-cinematic-root">
+      <CinematicCursor />
+
+      {/* =====================================================================
+          01 — HERO: "A fix is a claim. Until it's proven."
+         ===================================================================== */}
+      <section id="hero" className="pl-hero">
+        <div className="pl-hero-beam" aria-hidden="true" />
+        <div className="pl-hero-ridge-glow" aria-hidden="true" />
+        <svg className="pl-hero-ridge" viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="ridgeBack" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#1b2218" />
+              <stop offset="55%" stopColor="#0b0e0c" />
+              <stop offset="100%" stopColor="#060708" />
+            </linearGradient>
+            <linearGradient id="ridgeMid" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#121712" />
+              <stop offset="45%" stopColor="#090b0a" />
+              <stop offset="100%" stopColor="#060708" />
+            </linearGradient>
+            <linearGradient id="ridgeFront" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor="#192116" />
+              <stop offset="40%" stopColor="#0a0d0b" />
+              <stop offset="100%" stopColor="#050607" />
+            </linearGradient>
+            <linearGradient id="ridgeRim" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="rgba(200,255,26,0)" />
+              <stop offset="30%" stopColor="rgba(200,255,26,0.35)" />
+              <stop offset="62%" stopColor="rgba(216,255,64,0.88)" />
+              <stop offset="100%" stopColor="rgba(200,255,26,0.22)" />
+            </linearGradient>
+          </defs>
+          {/* Back volcanic rock layer */}
+          <path
+            d="M40 260 L190 218 L340 185 L490 142 L610 162 L760 112 L910 128 L1045 72 L1200 44 L1200 260 Z"
+            fill="url(#ridgeBack)"
+          />
+          {/* Mid faceted basalt cliffs */}
+          <path
+            d="M120 260 L260 226 L385 186 L495 198 L645 144 L775 166 L935 104 L1075 122 L1200 74 L1200 260 Z"
+            fill="url(#ridgeMid)"
+          />
+          {/* Glowing lime-lit rock crevices */}
+          <path
+            d="M260 226 L385 186 L495 198 L645 144 L775 166 L935 104 L1075 122 L1200 74"
+            fill="none"
+            stroke="url(#ridgeRim)"
+            strokeWidth="2.4"
+          />
+          <path
+            d="M490 142 L610 162 L760 112 L910 128 L1045 72"
+            fill="none"
+            stroke="rgba(200,255,26,0.38)"
+            strokeWidth="1.5"
+          />
+          {/* Foreground dark obsidian rock */}
+          <path
+            d="M240 260 L370 232 L515 206 L655 218 L815 162 L960 184 L1115 126 L1200 140 L1200 260 Z"
+            fill="url(#ridgeFront)"
+          />
+          <path
+            d="M515 206 L655 218 L815 162 L960 184 L1115 126"
+            fill="none"
+            stroke="rgba(200,255,26,0.5)"
+            strokeWidth="1.4"
+          />
+        </svg>
+
+        <div className="pl-container pl-hero-grid">
+          {/* LEFT EDITORIAL COLUMN */}
+          <div className="pl-hero-left">
+            <div className="pl-reticle pl-reticle-tl pl-hero-marking" aria-hidden="true" />
+            <div className="pl-reticle pl-reticle-bl pl-hero-marking" aria-hidden="true" />
+            <div className="pl-crosshair pl-hero-marking" style={{ top: 10, right: 16 }} aria-hidden="true" />
+
+            <div className="pl-hero-category">
+              <span>SECURITY REMEDIATION VERIFICATION</span>
             </div>
 
-            <h1 className="hero-exact-h1">
-              <div className="hero-title-line">
-                <span>A fix isn't a claim</span>
-              </div>
-              <div className="hero-title-line">
-                <span>until it's <strong className="proven-glow-text">proven.</strong></span>
-              </div>
+            <h1 className="pl-hero-headline">
+              <span className="pl-hero-line">
+                <SplitChars text="A fix is a claim." />
+              </span>
+              <span className="pl-hero-line">
+                <SplitChars text="Until it’s " />
+                <em className="pl-lime-italic">
+                  <SplitChars text="proven." />
+                </em>
+              </span>
             </h1>
 
-            <p className="hero-sub-description">
-              ProofLayer verifies website security fixes with deterministic tests, evidence-based proof, and cryptographic signatures. Close vulnerabilities with confidence.
+            <p className="pl-hero-subtitle pl-hero-reveal">
+              Turn security remediation into evidence-backed, independently verifiable proof.
             </p>
 
-            <div className="hero-btn-row">
-              <button 
-                type="button" 
-                className="hero-amber-pill-btn hero-anim-btn"
-                onClick={() => {
-                  const el = document.getElementById('access');
-                  if (el) el.scrollIntoView({ behavior: 'smooth' });
-                  else if (onExploreDemo) onExploreDemo();
+            <div className="pl-hero-ctas pl-hero-reveal">
+              <button
+                type="button"
+                className="pl-btn-lime"
+                onClick={() => onExploreDemo && onExploreDemo()}
+              >
+                <span>Verify a Fix</span>
+                <ArrowUpRight size={17} />
+              </button>
+
+              <button
+                type="button"
+                className="pl-btn-ghost"
+                onClick={() => scrollTo('workflow')}
+              >
+                <Play size={14} fill="currentColor" />
+                <span>See the Workflow</span>
+                <span className="pl-hero-duration">5 stages</span>
+              </button>
+            </div>
+
+            {/* Four-Step Workflow Indicator matching visual reference */}
+            <div className="pl-hero-steps pl-hero-reveal" aria-label="Verification Lifecycle Overview">
+              <div className="pl-hero-step-item">
+                <div className="pl-hero-step-icon"><Crosshair size={18} /></div>
+                <span className="pl-hero-step-label">FINDING</span>
+              </div>
+              <span className="pl-hero-step-arrow" aria-hidden="true">→</span>
+              <div className="pl-hero-step-item">
+                <div className="pl-hero-step-icon"><FlaskConical size={18} /></div>
+                <span className="pl-hero-step-label">RETEST</span>
+              </div>
+              <span className="pl-hero-step-arrow" aria-hidden="true">→</span>
+              <div className="pl-hero-step-item">
+                <div className="pl-hero-step-icon"><Layers size={18} /></div>
+                <span className="pl-hero-step-label">REGRESSION<br />CHECK</span>
+              </div>
+              <span className="pl-hero-step-arrow" aria-hidden="true">→</span>
+              <div className="pl-hero-step-item is-final">
+                <div className="pl-hero-step-icon"><ShieldCheck size={18} /></div>
+                <span className="pl-hero-step-label">SIGNED<br />PROOF</span>
+              </div>
+            </div>
+          </div>
+
+          {/* RIGHT 3D FLOATING GLASS ARTIFACT */}
+          <div className="pl-hero-right">
+            <div className="pl-reticle pl-reticle-tr pl-hero-marking" style={{ top: 12, right: 8 }} aria-hidden="true" />
+            <div className="pl-crosshair pl-hero-marking" style={{ bottom: 24, right: 20 }} aria-hidden="true" />
+            <HeroArtifact3D onInspectProof={onOpenSampleProof} />
+          </div>
+        </div>
+
+        {/* HERO BOTTOM VERDICT & TOOLCHAIN STRIP (Matches Reference!) */}
+        <div className="pl-hero-verdict-bar">
+          <div className="pl-verdict-bar-inner">
+            <div className="pl-verdict-intro">
+              A CLEAR,<br />REPEATABLE<br />VERDICT.
+            </div>
+
+            <div className="pl-verdict-pill">
+              <div className="pl-verdict-head is-fixed">
+                <CheckCircle2 size={15} />
+                <span>FIXED</span>
+              </div>
+              <div className="pl-verdict-desc">
+                Vulnerability no longer reproducible; all assertions pass.
+              </div>
+            </div>
+
+            <div className="pl-verdict-pill">
+              <div className="pl-verdict-head is-incomplete">
+                <CircleDashed size={15} />
+                <span>INCOMPLETE</span>
+              </div>
+              <div className="pl-verdict-desc">
+                Partially fixed or alternate bypass path still reachable.
+              </div>
+            </div>
+
+            <div className="pl-verdict-pill">
+              <div className="pl-verdict-head is-vulnerable">
+                <AlertTriangle size={15} />
+                <span>STILL VULNERABLE</span>
+              </div>
+              <div className="pl-verdict-desc">
+                Original exploit condition remains reproducible.
+              </div>
+            </div>
+
+            <div className="pl-verdict-pill">
+              <div className="pl-verdict-head is-inconclusive">
+                <HelpCircle size={15} />
+                <span>INCONCLUSIVE</span>
+              </div>
+              <div className="pl-verdict-desc">
+                Cannot be determined with current evidence; never guessed.
+              </div>
+            </div>
+
+            <div className="pl-toolchain-strip">
+              <div className="pl-toolchain-label">WORKS WITH YOUR TOOLCHAIN</div>
+              <div className="pl-toolchain-items">
+                <div className="pl-toolchain-chip"><FileCode2 size={16} /><span>SARIF</span></div>
+                <div className="pl-toolchain-chip"><Flame size={16} /><span>Burp</span></div>
+                <div className="pl-toolchain-chip"><GitBranch size={16} /><span>GitHub</span></div>
+                <div className="pl-toolchain-chip"><Ticket size={16} /><span>Jira</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          02 — THE PROBLEM: "Marked fixed doesn't mean fixed."
+         ===================================================================== */}
+      <ProblemSection onLaunchScenario={onLaunchScenario} />
+
+      {/* =====================================================================
+          03 — THE TRANSFORMATION: Scroll-Driven 3D Scene (Stages A–F)
+         ===================================================================== */}
+      <Suspense fallback={<div style={{ height: '100vh', background: '#050607' }} />}>
+        <TransformationScene3D />
+      </Suspense>
+
+      {/* =====================================================================
+          04 — THE WORKFLOW: "Five stages. One verifiable result."
+         ===================================================================== */}
+      <WorkflowSection onExploreDemo={onExploreDemo} />
+
+      {/* =====================================================================
+          05 — PROOF STUDIO: "See exactly what changed."
+         ===================================================================== */}
+      <ProofStudioSection
+        onExploreDemo={onExploreDemo}
+        onOpenSampleProof={onOpenSampleProof}
+      />
+
+      {/* =====================================================================
+          06 — CRYPTOGRAPHIC TRUST: "Evidence you can verify."
+         ===================================================================== */}
+      <section id="cryptographic-trust" className="pl-section">
+        <div className="pl-container">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: 24 }}>
+            <div>
+              <ScrambleEyebrow text="06 · CRYPTOGRAPHIC TRUST" />
+              <KineticHeading
+                lines={['Evidence you can verify.', 'Not just a report you can read.']}
+                accentWord="read."
+                style={{ fontSize: 'clamp(2.8rem, 5.2vw, 4.7rem)' }}
+              />
+            </div>
+
+            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+              <button type="button" className="pl-btn-ghost" style={{ padding: '10px 18px', fontSize: '0.82rem' }} onClick={handleRunCryptoSequence}>
+                <KeyRound size={15} />
+                <span>Replay Signing Flow</span>
+              </button>
+              <button
+                type="button"
+                className="pl-btn-ghost"
+                style={{
+                  padding: '10px 18px',
+                  fontSize: '0.82rem',
+                  borderColor: isTampered ? 'var(--pl-red)' : undefined,
+                  color: isTampered ? 'var(--pl-red)' : undefined
                 }}
-                id="hero-request-demo-btn"
+                onClick={handleToggleTamper}
               >
-                <span>Request a demo ➔</span>
-              </button>
-
-              <button 
-                type="button" 
-                className="hero-dark-outline-btn hero-anim-btn"
-                onClick={onExploreDemo}
-                id="hero-explore-product-btn"
-              >
-                <span>Explore the product</span>
-              </button>
-            </div>
-
-            {/* 3 Trust Bullets with Amber Dots */}
-            <div className="hero-trust-bullets">
-              <div className="trust-bullet-item">
-                <span className="trust-bullet-dot"></span>
-                <span>Deterministic verification</span>
-              </div>
-              <div className="trust-bullet-item">
-                <span className="trust-bullet-dot"></span>
-                <span>Evidence-backed</span>
-              </div>
-              <div className="trust-bullet-item">
-                <span className="trust-bullet-dot"></span>
-                <span>Audit ready</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Column: Sleek 3D ProofLayer Cockpit Preview Window */}
-          <div className="hero-right-col" ref={heroCardRef}>
-            <div className="prooflayer-cockpit-window" id="hero-cockpit-window">
-              
-              {/* Top Window Bar with Real ProofLayer Logo */}
-              <div className="cockpit-window-topbar">
-                <div className="cockpit-brand-badge">
-                  <img 
-                    src="/prooflayer-logo.png" 
-                    alt="ProofLayer" 
-                    className="cockpit-logo-img"
-                  />
-                </div>
-
-                <div className="cockpit-window-controls">
-                  <span className="ctrl-dot"></span>
-                  <span className="ctrl-dot"></span>
-                  <span className="ctrl-dot"></span>
-                </div>
-              </div>
-
-              {/* Main Window Body: Split Sidebar & Detail */}
-              <div className="cockpit-window-body">
-                
-                {/* Mini Sidebar */}
-                <div className="cockpit-mini-sidebar">
-                  <div className="cockpit-sidebar-item active">
-                    <div className="sidebar-item-left">
-                      <Shield size={14} />
-                      <span>Findings</span>
-                    </div>
-                    <span className="sidebar-count-chip">8</span>
-                  </div>
-
-                  <div className="cockpit-sidebar-item">
-                    <div className="sidebar-item-left">
-                      <FileCode size={14} />
-                      <span>Tests</span>
-                    </div>
-                  </div>
-
-                  <div className="cockpit-sidebar-item">
-                    <div className="sidebar-item-left">
-                      <Database size={14} />
-                      <span>Evidence</span>
-                    </div>
-                  </div>
-
-                  <div className="cockpit-sidebar-item">
-                    <div className="sidebar-item-left">
-                      <RefreshCw size={14} />
-                      <span>Retests</span>
-                    </div>
-                  </div>
-
-                  <div className="cockpit-sidebar-item">
-                    <div className="sidebar-item-left">
-                      <Key size={14} />
-                      <span>Signatures</span>
-                    </div>
-                  </div>
-
-                  <div className="cockpit-sidebar-item">
-                    <div className="sidebar-item-left">
-                      <FileText size={14} />
-                      <span>Reports</span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Main Content Area */}
-                <div className="cockpit-main-content">
-                  
-                  {/* Top Finding Row */}
-                  <div className="cockpit-finding-header">
-                    <div className="finding-title-group">
-                      <div className="finding-meta-row">
-                        <span className="critical-tag-badge">CRITICAL</span>
-                      </div>
-                      <h3 className="finding-main-title">SQL Injection</h3>
-                      <div className="finding-target-url">
-                        <code>http://example.com/production/1</code>
-                      </div>
-                    </div>
-
-                    <button 
-                      type="button" 
-                      className="cockpit-retest-action-btn"
-                      onClick={handleTriggerHeroRetest}
-                      disabled={isHeroRetesting}
-                      title="Run live deterministic retest on this finding"
-                    >
-                      <RefreshCw size={13} className={isHeroRetesting ? 'spin-fast' : ''} id="hero-retest-spinner" />
-                      <span>{isHeroRetesting ? 'Testing…' : 'Re-test'}</span>
-                    </button>
-                  </div>
-
-                  {/* Navigation Tabs */}
-                  <div className="cockpit-detail-tabs">
-                    <button 
-                      type="button" 
-                      className={`cockpit-tab-btn ${heroActiveTab === 'overview' ? 'active' : ''}`}
-                      onClick={() => setHeroActiveTab('overview')}
-                    >
-                      Overview
-                    </button>
-                    <button 
-                      type="button" 
-                      className={`cockpit-tab-btn ${heroActiveTab === 'evidence' ? 'active' : ''}`}
-                      onClick={() => setHeroActiveTab('evidence')}
-                    >
-                      Evidence
-                    </button>
-                    <button 
-                      type="button" 
-                      className={`cockpit-tab-btn ${heroActiveTab === 'retest' ? 'active' : ''}`}
-                      onClick={() => setHeroActiveTab('retest')}
-                    >
-                      Retest
-                    </button>
-                    <button 
-                      type="button" 
-                      className={`cockpit-tab-btn ${heroActiveTab === 'verification' ? 'active' : ''}`}
-                      onClick={() => setHeroActiveTab('verification')}
-                    >
-                      Verification
-                    </button>
-                  </div>
-
-                  {/* Dynamic Tab Body */}
-                  <div className="cockpit-card-section">
-                    
-                    {heroActiveTab === 'overview' && (
-                      <>
-                        {/* Retest Result Card */}
-                        <div className="cockpit-sub-card">
-                          <div className="sub-card-header">
-                            <span className="sub-card-label">Retest Result:</span>
-                          </div>
-                          <div className="sub-card-body">
-                            <span className="passed-status-badge" id="hero-result-badge">
-                              {heroRetestState === 'retesting' ? 'Testing Invariants…' : 'Passed'}
-                            </span>
-                            <p className="sub-card-text">
-                              Deterministic tests confirm the vulnerability is no longer present.
-                            </p>
-                          </div>
-                        </div>
-
-                        {/* Verification Card */}
-                        <div className="cockpit-sub-card verification-sub-card">
-                          <div className="verification-row">
-                            <div className="verification-left">
-                              <div className="verified-circle-icon">
-                                <Check size={14} strokeWidth={3} />
-                              </div>
-                              <div className="verified-text-col">
-                                <div className="verified-status-title">
-                                  <span>Verified Status</span>
-                                  <strong className="status-green-txt">✓ Verified</strong>
-                                </div>
-                                <span className="verified-timestamp">
-                                  Signed on Oct 28, 2026 - 14:02 UTC
-                                </span>
-                              </div>
-                            </div>
-
-                            <div className="verification-key-chip">
-                              <Lock size={12} />
-                              <code>e255…7a7e</code>
-                            </div>
-                          </div>
-                        </div>
-                      </>
-                    )}
-
-                    {heroActiveTab === 'evidence' && (
-                      <div className="cockpit-sub-card">
-                        <div className="sub-card-header">
-                          <span className="sub-card-label">Immutable Cryptographic Evidence:</span>
-                        </div>
-                        <div className="evidence-hashes-list">
-                          <div className="hash-row">
-                            <span>Request SHA-256:</span>
-                            <code>e3b0c44298fc1c149afbf4c8996fb92427ae41e4</code>
-                          </div>
-                          <div className="hash-row">
-                            <span>Response SHA-256:</span>
-                            <code>1b4f0e985197199feb6dc4ebda735c3c5e5804a8</code>
-                          </div>
-                        </div>
-                      </div>
-                    )}
-
-                    {heroActiveTab === 'retest' && (
-                      <div className="cockpit-sub-card">
-                        <div className="sub-card-header">
-                          <span className="sub-card-label">Invariant Execution Matrix:</span>
-                        </div>
-                        <div className="retest-logs">
-                          <div className="retest-log-line ok">✓ Invariant: Response time &lt; 250ms (Passed)</div>
-                          <div className="retest-log-line ok">✓ Invariant: SQL error signatures absent (Passed)</div>
-                          <div className="retest-log-line ok">✓ Invariant: Parameterized query enforcement (Passed)</div>
-                        </div>
-                      </div>
-                    )}
-
-                    {heroActiveTab === 'verification' && (
-                      <div className="cockpit-sub-card">
-                        <div className="sub-card-header">
-                          <span className="sub-card-label">Ed25519 Public Key &amp; Certificate:</span>
-                        </div>
-                        <div className="certificate-meta">
-                          <div><strong>Issuer:</strong> ProofLayer Automated Notary @ staging-us-east-1</div>
-                          <div><strong>Curve:</strong> Ed25519 · RFC 8032 Compliant</div>
-                        </div>
-                      </div>
-                    )}
-
-                  </div>
-
-                </div>
-              </div>
-
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-
-      {/* =========================================================================
-          SECTION 2: FOUR HONEST OUTCOMES
-         ========================================================================= */}
-      <section className="prooflayer-section" id="outcomes">
-        <div className="prooflayer-container">
-          <div className="outcomes-framed-container" id="outcomes-frame">
-            
-            <div className="outcomes-eyebrow-header">
-              <span>FOUR HONEST OUTCOMES</span>
-            </div>
-
-            <div className="outcomes-four-grid">
-              
-              {/* 1. Fixed */}
-              <div className="outcome-card-item outcome-fixed">
-                <div className="outcome-icon-circle green">
-                  <Check size={18} strokeWidth={3} />
-                </div>
-                <h4 className="outcome-title">Fixed</h4>
-                <p className="outcome-description">
-                  The vulnerability is no longer present.
-                </p>
-              </div>
-
-              {/* 2. Incomplete */}
-              <div className="outcome-card-item outcome-incomplete">
-                <div className="outcome-icon-circle amber">
-                  <AlertCircle size={18} strokeWidth={2.5} />
-                </div>
-                <h4 className="outcome-title">Incomplete</h4>
-                <p className="outcome-description">
-                  The fix is partial or does not fully address the issue.
-                </p>
-              </div>
-
-              {/* 3. Still vulnerable */}
-              <div className="outcome-card-item outcome-vulnerable">
-                <div className="outcome-icon-circle red">
-                  <Crosshair size={18} strokeWidth={2.5} />
-                </div>
-                <h4 className="outcome-title">Still vulnerable</h4>
-                <p className="outcome-description">
-                  The issue is still present and can be reproduced.
-                </p>
-              </div>
-
-              {/* 4. Inconclusive */}
-              <div className="outcome-card-item outcome-inconclusive">
-                <div className="outcome-icon-circle purple">
-                  <Circle size={18} strokeWidth={2.5} />
-                </div>
-                <h4 className="outcome-title">Inconclusive</h4>
-                <p className="outcome-description">
-                  The result is uncertain due to environmental or technical limitations.
-                </p>
-              </div>
-
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-
-      {/* =========================================================================
-          SECTION 3: DETERMINISTIC VERIFICATION / INVARIANT SPECIFICATIONS
-         ========================================================================= */}
-      <section className="prooflayer-section" id="invariants">
-        <div className="prooflayer-container invariants-two-col-grid">
-          
-          {/* Left Column */}
-          <div className="invariants-left-copy" id="invariants-left-copy">
-            <span className="section-eyebrow-amber">DETERMINISTIC VERIFICATION</span>
-            <h2 className="section-exact-h2">Invariant Specifications</h2>
-            <p className="section-body-paragraph">
-              Each finding is verified using deterministic invariant specifications. The same tests, the same evidence, the same result — every time.
-            </p>
-            <div style={{ marginTop: '28px' }}>
-              <button 
-                type="button" 
-                className="hero-dark-outline-btn"
-                onClick={onExploreDemo}
-              >
-                <span>Learn about invariants ➔</span>
+                <ShieldAlert size={15} />
+                <span>{isTampered ? 'Restore Original Byte' : 'Simulate 1-Byte Tamper'}</span>
               </button>
             </div>
           </div>
 
-          {/* Right Column: 3 Feature Cards */}
-          <div className="invariants-right-cards">
-            
-            {/* Card 1 */}
-            <div className="spec-feature-card">
-              <div className="spec-icon-box">
-                <Sliders size={22} className="amber-icon" />
-              </div>
-              <div className="spec-card-content">
-                <h4 className="spec-card-title">Reproducible Tests</h4>
-                <p className="spec-card-desc">
-                  Well-defined test cases that validate the fix consistently.
-                </p>
-              </div>
-            </div>
+          <div className="pl-crypto-grid">
+            <Suspense fallback={<div className="pl-crypto-canvas-box" />}>
+              <CryptoTrustVisual3D phase={cryptoPhase} isTampered={isTampered} />
+            </Suspense>
 
-            {/* Card 2 */}
-            <div className="spec-feature-card">
-              <div className="spec-icon-box">
-                <FileText size={22} className="amber-icon" />
-              </div>
-              <div className="spec-card-content">
-                <h4 className="spec-card-title">Clear Pass/Fail Criteria</h4>
-                <p className="spec-card-desc">
-                  Deterministic rules for verifying whether the vulnerability is resolved.
-                </p>
-              </div>
-            </div>
-
-            {/* Card 3 */}
-            <div className="spec-feature-card">
-              <div className="spec-icon-box">
-                <Database size={22} className="amber-icon" />
-              </div>
-              <div className="spec-card-content">
-                <h4 className="spec-card-title">Evidence Collection</h4>
-                <p className="spec-card-desc">
-                  Request, response and environment data stored for audit and review.
-                </p>
-              </div>
-            </div>
-
-          </div>
-
-        </div>
-      </section>
-
-
-      {/* =========================================================================
-          SECTION 4: FROM FINDING TO PROOF (A CLEAR, DETERMINISTIC WORKFLOW)
-         ========================================================================= */}
-      <section className="prooflayer-section" id="workflow">
-        <div className="prooflayer-container">
-          
-          <div className="workflow-header-group text-center">
-            <span className="section-eyebrow-amber">FROM FINDING TO PROOF</span>
-            <h2 className="section-exact-h2">A clear, deterministic workflow.</h2>
-            <p className="section-body-paragraph center-max-ch">
-              ProofLayer takes you from finding to a signed, verifiable result in five steps.
-            </p>
-          </div>
-
-          {/* Horizontal 5-Step Stepper */}
-          <div className="workflow-stepper-wrap">
-            <div className="workflow-line-rail">
-              <div className="workflow-line-fill" id="workflow-connector-line"></div>
-            </div>
-
-            <div className="workflow-steps-five-grid">
-              
-              {/* Step 1 */}
-              <div className="workflow-step-node">
-                <div className="step-number-circle purple-glow">1</div>
-                <h4 className="step-title">Find</h4>
-                <p className="step-description">
-                  The vulnerability is findings from your tests or tools.
-                </p>
-              </div>
-
-              {/* Step 2 */}
-              <div className="workflow-step-node">
-                <div className="step-number-circle purple-glow">2</div>
-                <h4 className="step-title">Record</h4>
-                <p className="step-description">
-                  Capture detailed evidence of the issue.
-                </p>
-              </div>
-
-              {/* Step 3 */}
-              <div className="workflow-step-node">
-                <div className="step-number-circle purple-pink-glow">3</div>
-                <h4 className="step-title">Fix</h4>
-                <p className="step-description">
-                  Implement the remediation.
-                </p>
-              </div>
-
-              {/* Step 4 */}
-              <div className="workflow-step-node">
-                <div className="step-number-circle pink-glow">4</div>
-                <h4 className="step-title">Retest</h4>
-                <p className="step-description">
-                  Run deterministic tests to verify the fix.
-                </p>
-              </div>
-
-              {/* Step 5 */}
-              <div className="workflow-step-node">
-                <div className="step-number-circle amber-glow">5</div>
-                <h4 className="step-title">Sign</h4>
-                <p className="step-description">
-                  Generate a cryptographic proof of the result.
-                </p>
-              </div>
-
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-
-      {/* =========================================================================
-          SECTION 5: TAMPER-PROOF PROOF (SIGNATURE VERIFICATION)
-         ========================================================================= */}
-      <section className="prooflayer-section" id="tamper-proof">
-        <div className="prooflayer-container signature-two-col-grid">
-          
-          {/* Left Column: Interactive Terminal */}
-          <div className="signature-terminal-col" id="signature-terminal-col">
-            <div className="code-terminal-card">
-              
-              {/* Terminal Top Bar */}
-              <div className="terminal-topbar">
-                <div className="terminal-badge-left">
-                  <Lock size={14} className="terminal-lock-icon" />
-                  <span className="terminal-badge-title">Verified by cryptographic signature</span>
-                </div>
-                <div className="terminal-badge-right">
-                  <span className="verified-pill-tag" id="signature-status-pill">
-                    {cryptoVerificationStatus === 'invalid' ? '✕ Altered' : '✓ Verified'}
-                  </span>
-                  <button 
-                    type="button" 
-                    className="copy-btn-icon" 
-                    onClick={handleCopyCode}
-                    title="Copy verifiable JSON payload"
-                  >
-                    {copiedCode ? <Check size={14} className="green-txt" /> : <Copy size={14} />}
-                  </button>
-                </div>
-              </div>
-
-              {/* Line-Numbered JSON Code Block */}
-              <div className="terminal-code-body">
-                <div className="code-line-numbers">
-                  <span>1</span>
-                  <span>2</span>
-                  <span>3</span>
-                  <span>4</span>
-                  <span>5</span>
-                  <span>6</span>
-                  <span>7</span>
-                  <span>8</span>
-                  <span>9</span>
-                  <span>10</span>
-                </div>
-                <pre className="code-json-content">
-{`{
-  "finding_id": "FL-2026-092",
-  "result": `}<span className={`json-val-highlight ${isTampered ? 'tampered-highlight' : 'ok-highlight'}`}>"{isTampered ? 'Incomplete' : 'Fixed'}"</span>{`,
-  "tested_at": "2026-10-28T14:22:01Z",
-  "evidence": {
-    "request_hash": "e3b0c44...",
-    "response_hash": "1b4f0e9..."
-  },
-  "signature": `}<span className="json-sig-highlight">"893c52b...db913282"</span>{`
-}`}
-                </pre>
-              </div>
-
-              {/* Interactive Verifier Controls Bar */}
-              <div className="terminal-interactive-toolbar">
-                <button 
-                  type="button" 
-                  className="terminal-action-btn primary"
-                  onClick={handleVerifyRealSignature}
-                  disabled={isVerifyingCrypto}
+            <div className="pl-crypto-panel">
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <span style={{ fontFamily: 'var(--pl-mono)', fontSize: '0.72rem', letterSpacing: '0.14em', color: 'var(--pl-text-muted)' }}>
+                  SIGNED PROOF RECORD · RFC 8785 + ED25519
+                </span>
+                <span
+                  style={{
+                    fontFamily: 'var(--pl-mono)',
+                    fontSize: '0.72rem',
+                    fontWeight: 700,
+                    padding: '4px 10px',
+                    borderRadius: 999,
+                    background: isTampered ? 'rgba(255,59,78,0.16)' : 'rgba(200,255,26,0.14)',
+                    color: isTampered ? 'var(--pl-red)' : 'var(--pl-lime)',
+                    border: `1px solid ${isTampered ? 'rgba(255,59,78,0.5)' : 'rgba(200,255,26,0.45)'}`
+                  }}
                 >
-                  <Key size={13} />
-                  <span>{isVerifyingCrypto ? 'Validating curve…' : 'Verify signature'}</span>
-                </button>
-                <button 
-                  type="button" 
-                  className="terminal-action-btn secondary"
-                  onClick={handleToggleTamperPayload}
-                >
-                  <AlertCircle size={13} />
-                  <span>{isTampered ? 'Restore Genuine Payload' : 'Tamper Payload (Simulate Attack)'}</span>
-                </button>
+                  {isTampered ? 'EXIT 2 · TAMPER DETECTED' : 'EXIT 0 · AUTHENTIC'}
+                </span>
               </div>
 
-            </div>
-          </div>
-
-          {/* Right Column: Copy & Link */}
-          <div className="signature-right-copy" id="signature-right-copy">
-            <span className="section-eyebrow-amber">TAMPER-PROOF PROOF</span>
-            <h2 className="section-exact-h2">Verify a real signature, right here.</h2>
-            <p className="section-body-paragraph">
-              Every verification result is signed using cryptographic signatures. You can validate the proof, confirm the evidence hasn't changed and trust the result.
-            </p>
-            <div style={{ marginTop: '28px' }}>
-              <button 
-                type="button" 
-                className="hero-amber-pill-btn"
-                onClick={handleVerifyRealSignature}
-              >
-                <span>Learn how signature verification works ➔</span>
-              </button>
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-
-      {/* =========================================================================
-          SECTION 6: BUILT FOR AUDIT & COMPLIANCE
-         ========================================================================= */}
-      <section className="prooflayer-section" id="compliance">
-        <div className="prooflayer-container">
-          
-          <div className="compliance-header-group" id="compliance-header-group">
-            <span className="section-eyebrow-amber">BUILT FOR AUDIT &amp; COMPLIANCE</span>
-            <h2 className="section-exact-h2">Evidence your team can trust.</h2>
-            <p className="section-body-paragraph">
-              ProofLayer provides structured evidence, deterministic test results and signed verification records to support audits, compliance and internal reviews.
-            </p>
-          </div>
-
-          {/* 4 Feature Boxes in a Row */}
-          <div className="compliance-four-grid">
-            
-            {/* Box 1 */}
-            <div className="compliance-feature-box">
-              <div className="compliance-icon-wrap purple">
-                <FileSpreadsheet size={24} />
-              </div>
-              <h4 className="comp-box-title">Complete Evidence Trail</h4>
-              <p className="comp-box-desc">
-                Requests, responses, test results and metadata.
-              </p>
-            </div>
-
-            {/* Box 2 */}
-            <div className="compliance-feature-box">
-              <div className="compliance-icon-wrap purple-pink">
-                <Lock size={24} />
-              </div>
-              <h4 className="comp-box-title">Tamper-Proof Records</h4>
-              <p className="comp-box-desc">
-                Cryptographically signed results.
-              </p>
-            </div>
-
-            {/* Box 3 */}
-            <div className="compliance-feature-box">
-              <div className="compliance-icon-wrap amber">
-                <FileCheck2 size={24} />
-              </div>
-              <h4 className="comp-box-title">Audit Ready</h4>
-              <p className="comp-box-desc">
-                Export reports for compliance and review.
-              </p>
-            </div>
-
-            {/* Box 4 */}
-            <div className="compliance-feature-box">
-              <div className="compliance-icon-wrap amber-gold">
-                <RefreshCw size={24} />
-              </div>
-              <h4 className="comp-box-title">Consistent &amp; Reproducible</h4>
-              <p className="comp-box-desc">
-                Same tests, same results, every time.
-              </p>
-            </div>
-
-          </div>
-
-        </div>
-      </section>
-
-
-      {/* =========================================================================
-          SECTION 7: PRODUCT ROADMAP
-         ========================================================================= */}
-      <section className="prooflayer-section" id="roadmap">
-        <div className="prooflayer-container roadmap-two-col-grid">
-          
-          {/* Left Column */}
-          <div className="roadmap-left-copy" id="roadmap-left-copy">
-            <span className="section-eyebrow-amber">PRODUCT ROADMAP</span>
-            <h2 className="section-exact-h2">What works today, and what's still ahead.</h2>
-            <p className="section-body-paragraph">
-              We're building the most trusted way to verify security fixes. Here's what's available now and what's coming next.
-            </p>
-          </div>
-
-          {/* Right Column: 2 Cards Side-by-Side */}
-          <div className="roadmap-right-cards">
-            
-            {/* Card 1: Available Now */}
-            <div className="roadmap-column-card available-card">
-              <div className="roadmap-col-header">
-                <span className="roadmap-status-dot green-dot"></span>
-                <h4 className="roadmap-col-title">Available now</h4>
-              </div>
-
-              <ul className="roadmap-items-list">
-                <li>
-                  <Check size={16} className="roadmap-check green" />
-                  <span>Deterministic invariant specifications</span>
-                </li>
-                <li>
-                  <Check size={16} className="roadmap-check green" />
-                  <span>Evidence collection and storage</span>
-                </li>
-                <li>
-                  <Check size={16} className="roadmap-check green" />
-                  <span>Retest and verification engine</span>
-                </li>
-                <li>
-                  <Check size={16} className="roadmap-check green" />
-                  <span>"Request/Test" signatures</span>
-                </li>
-                <li>
-                  <Check size={16} className="roadmap-check green" />
-                  <span>Audit reports and exports</span>
-                </li>
-              </ul>
-            </div>
-
-            {/* Card 2: In Progress */}
-            <div className="roadmap-column-card inprogress-card">
-              <div className="roadmap-col-header">
-                <span className="roadmap-status-dot amber-dot"></span>
-                <h4 className="roadmap-col-title">In progress</h4>
-              </div>
-
-              <ul className="roadmap-items-list inprogress-list">
-                <li>
-                  <Circle size={14} className="roadmap-circle amber" />
-                  <span>Integrations with popular security tools</span>
-                </li>
-                <li>
-                  <Circle size={14} className="roadmap-circle amber" />
-                  <span>Expanded test libraries</span>
-                </li>
-                <li>
-                  <Circle size={14} className="roadmap-circle amber" />
-                  <span>Team collaboration and workflows</span>
-                </li>
-                <li>
-                  <Circle size={14} className="roadmap-circle amber" />
-                  <span>API access</span>
-                </li>
-                <li>
-                  <Circle size={14} className="roadmap-circle amber" />
-                  <span>Additional compliance frameworks</span>
-                </li>
-              </ul>
-            </div>
-
-          </div>
-
-        </div>
-      </section>
-
-
-      {/* =========================================================================
-          SECTION 8: BUILT FOR SECURITY TEAMS
-         ========================================================================= */}
-      <section className="prooflayer-section" id="security-teams">
-        <div className="prooflayer-container">
-          
-          <div className="security-teams-header" id="security-teams-header">
-            <span className="section-eyebrow-amber">BUILT FOR SECURITY TEAMS</span>
-            <h2 className="section-exact-h2">For the people who sign off on fixes.</h2>
-            <p className="section-body-paragraph">
-              Whether you find, fix, verify or audit, ProofLayer gives you a single source of truth for vulnerability resolution.
-            </p>
-          </div>
-
-          {/* 4 Persona Cards */}
-          <div className="personas-four-grid">
-            
-            {/* Persona 1 */}
-            <div className="persona-target-card">
-              <div className="persona-icon-circle purple">
-                <Shield size={20} />
-              </div>
-              <h4 className="persona-title">Penetration testing firms</h4>
-              <p className="persona-desc">
-                Verify fixes and provide ironclad evidence to clients.
-              </p>
-            </div>
-
-            {/* Persona 2 */}
-            <div className="persona-target-card">
-              <div className="persona-icon-circle purple-pink">
-                <Code size={20} />
-              </div>
-              <h4 className="persona-title">Application security teams</h4>
-              <p className="persona-desc">
-                Validate remediation fixes and reduce re-tests.
-              </p>
-            </div>
-
-            {/* Persona 3 */}
-            <div className="persona-target-card">
-              <div className="persona-icon-circle amber">
-                <FileCheck2 size={20} />
-              </div>
-              <h4 className="persona-title">Auditors and risk teams</h4>
-              <p className="persona-desc">
-                Get reliable, trustable evidence for compliance.
-              </p>
-            </div>
-
-            {/* Persona 4 */}
-            <div className="persona-target-card">
-              <div className="persona-icon-circle red-pink">
-                <Crosshair size={20} />
-              </div>
-              <h4 className="persona-title">Red teams</h4>
-              <p className="persona-desc">
-                Ensure fixes are real, not just cosmetic.
-              </p>
-            </div>
-
-          </div>
-
-        </div>
-      </section>
-
-
-      {/* =========================================================================
-          SECTION 9: CTA CARD ("MAKE FIXED SOMETHING YOU CAN CHECK")
-         ========================================================================= */}
-      <section className="prooflayer-section" id="access">
-        <div className="prooflayer-container">
-          
-          <div className="cta-grand-frame" id="cta-main-frame">
-            
-            {/* Top Heading */}
-            <div className="cta-top-header text-center">
-              <h2 className="cta-exact-h2">Make "fixed" something you can check.</h2>
-              <p className="cta-exact-subtext">
-                See how ProofLayer can help your team verify security fixes with deterministic proof.
-              </p>
-            </div>
-
-            {/* Inside Content: Fanned Cards on Left, Form on Right */}
-            <div className="cta-inside-grid">
-              
-              {/* Left Column: 3 Fanned Tilted Finding Cards */}
-              <div className="cta-fanned-col" ref={ctaStackRef}>
-                <div className="fanned-stack-wrapper">
-                  
-                  {/* Card 1: SQL Injection (Fixed) */}
-                  <div className="cta-fanned-card card-front">
-                    <span className="finding-name">SQL Injection</span>
-                    <span className="finding-pill fixed">Fixed</span>
-                  </div>
-
-                  {/* Card 2: XSS in search (Incomplete) */}
-                  <div className="cta-fanned-card card-middle">
-                    <span className="finding-name">XSS in search</span>
-                    <span className="finding-pill incomplete">Incomplete</span>
-                  </div>
-
-                  {/* Card 3: Auth bypass (Still vulnerable) */}
-                  <div className="cta-fanned-card card-back">
-                    <span className="finding-name">Auth bypass</span>
-                    <span className="finding-pill vulnerable">Still vulnerable</span>
-                  </div>
-
+              <div className="pl-hash-box">
+                <div style={{ fontSize: '0.64rem', color: 'var(--pl-text-muted)', marginBottom: 4 }}>
+                  ROOT PROOF DIGEST (CANONICAL SHA-256)
+                </div>
+                <div style={{ color: isTampered ? 'var(--pl-red)' : 'var(--pl-lime)' }}>
+                  {isTampered
+                    ? 'f000deadb33f8e71b2a3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5  // MISMATCH'
+                    : digestDisplay}
                 </div>
               </div>
 
-              {/* Right Column: Lead Request Form */}
-              <div className="cta-form-col">
-                {formSubmitted ? (
-                  <div className="cta-success-box" id="access-success-box">
-                    <div className="success-icon-circle">
-                      <Check size={28} />
-                    </div>
-                    <h3>Demo Request Received</h3>
-                    <p>We've received your request and will follow up with access details shortly.</p>
-                  </div>
-                ) : (
-                  <form className="cta-exact-form" onSubmit={handleEarlyAccessSubmit}>
-                    
-                    <div className="cta-field-group">
-                      <label htmlFor="cta-email">Work email*</label>
-                      <input 
-                        type="email" 
-                        id="cta-email"
-                        required 
-                        placeholder="you@company.com"
-                        value={formData.email}
-                        onChange={e => setFormData({ ...formData, email: e.target.value })}
-                        className="cta-input-field"
-                      />
-                    </div>
-
-                    <div className="cta-field-group">
-                      <label htmlFor="cta-company">Company</label>
-                      <input 
-                        type="text" 
-                        id="cta-company"
-                        placeholder="Your company name"
-                        value={formData.company}
-                        onChange={e => setFormData({ ...formData, company: e.target.value })}
-                        className="cta-input-field"
-                      />
-                    </div>
-
-                    <div className="cta-field-group">
-                      <label htmlFor="cta-usecase">What are you looking to solve?</label>
-                      <textarea 
-                        id="cta-usecase"
-                        rows={3} 
-                        placeholder="Tell us about your use case..."
-                        value={formData.useCase}
-                        onChange={e => setFormData({ ...formData, useCase: e.target.value })}
-                        className="cta-textarea-field"
-                      />
-                    </div>
-
-                    <div className="cta-submit-row">
-                      <button type="submit" className="hero-amber-pill-btn cta-submit-btn">
-                        <span>Request a demo ➔</span>
-                      </button>
-                      <span className="cta-micro-note">
-                        We'll get back to you as soon as possible.
-                      </span>
-                    </div>
-
-                  </form>
-                )}
+              <div className="pl-hash-box">
+                <div style={{ fontSize: '0.64rem', color: 'var(--pl-text-muted)', marginBottom: 4 }}>
+                  ED25519 ASYMMETRIC SIGNATURE (KEY: pl-ed25519-2026-k1)
+                </div>
+                <div>YyR8nK9m2PqL4vX1wT3zB6cA5dF7gH8jK0mN9pQ2rS4tU6vW8xY0zA1bC3dE5fG7hJ9kL1==</div>
               </div>
 
+              <div className="pl-hash-box">
+                <div style={{ fontSize: '0.64rem', color: 'var(--pl-text-muted)', marginBottom: 4 }}>
+                  OFFLINE AUDITOR VERIFICATION (NO DASHBOARD OR DB REQUIRED)
+                </div>
+                <div style={{ color: 'var(--pl-warm-white)' }}>
+                  npm run verify -- proof-PL-FIND-001.json
+                </div>
+              </div>
+
+              <div className="pl-disclaimer-note">
+                <strong style={{ color: 'var(--pl-warm-white)' }}>Scope &amp; Cryptographic Honesty:</strong>{' '}
+                Cryptographic signatures establish tamper-evident integrity and authenticity of the recorded test execution and evidence hashes. They do <em>not</em> independently prove that the underlying security test was exhaustive or certify absence of undiscovered vulnerabilities outside the recorded scope.
+              </div>
+
+              {onOpenSampleProof && (
+                <button type="button" className="pl-btn-lime" onClick={onOpenSampleProof}>
+                  Inspect Full Proof Certificate →
+                </button>
+              )}
             </div>
-
           </div>
-
         </div>
       </section>
 
+      {/* =====================================================================
+          07 — INTEGRATIONS: "Your security workflow. Connected."
+         ===================================================================== */}
+      <IntegrationsSection onNavigateDocs={() => onNavigateTab && onNavigateTab('docs')} />
 
-      {/* =========================================================================
-          SECTION 10: FOOTER (WITH REAL PROOFLAYER LOGOS & USER ATTRIBUTION)
-         ========================================================================= */}
-      <footer className="prooflayer-exact-footer" id="footer">
-        <div className="prooflayer-container">
-          
-          {/* Main 4-Column Footer Row */}
-          <div className="footer-columns-grid">
-            
-            {/* Column 1: Brand Info with Real ProofLayer Logo Image */}
-            <div className="footer-brand-col">
-              <div className="footer-brand-header">
-                <img 
-                  src="/prooflayer-logo.png" 
-                  alt="ProofLayer — Verify, Validate, Prove" 
-                  className="footer-brand-logo-img"
-                />
+      {/* =====================================================================
+          08 — USE CASES: "Built for the people who verify security."
+         ===================================================================== */}
+      <UseCasesSection onExploreDemo={onExploreDemo} />
+
+      {/* =====================================================================
+          09 — PRODUCT EXPERIENCE: "Proof is in the details."
+         ===================================================================== */}
+      <ProductExperienceSection onExploreDemo={onExploreDemo} />
+
+      {/* =====================================================================
+          10 — DEVELOPER EXPERIENCE: "Built for workflows, not workarounds."
+         ===================================================================== */}
+      <DeveloperExperienceSection onNavigateDocs={() => onNavigateTab && onNavigateTab('docs')} />
+
+      {/* =====================================================================
+          11 — FINAL CINEMATIC SCENE
+         ===================================================================== */}
+      <section id="final-cta" className="pl-final-scene">
+        <Suspense fallback={null}>
+          <FinalArtifact3D />
+        </Suspense>
+        <div className="pl-final-content">
+          <div style={{ display: 'flex', justifyContent: 'center' }}>
+            <ScrambleEyebrow text="11 · VERIFICATION OVER ASSUMPTION" />
+          </div>
+
+          <KineticHeading
+            lines={['STOP TRUSTING', 'THE STATUS.', 'START VERIFYING', 'THE PROOF.']}
+            accentWord="PROOF."
+            className="pl-final-headline"
+          />
+
+          <KineticCopy style={{ margin: '0 auto 36px', textAlign: 'center' }}>
+            Run scoped retests, catch naive-fix bypasses, and issue Ed25519-signed proof records that anyone can verify offline.
+          </KineticCopy>
+
+          <div style={{ display: 'flex', justifyContent: 'center', gap: 14, flexWrap: 'wrap' }}>
+            <button type="button" className="pl-btn-lime" onClick={() => onExploreDemo && onExploreDemo()}>
+              <span>Verify a Fix</span>
+              <ArrowUpRight size={17} />
+            </button>
+            <button type="button" className="pl-btn-ghost" onClick={() => onOpenAuth && onOpenAuth('personas')}>
+              <span>Explore the Platform</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          12 — MINIMAL FOOTER
+         ===================================================================== */}
+      <footer className="pl-footer">
+        <div className="pl-container">
+          <div className="pl-footer-grid">
+            <div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 14 }}>
+                <img src="/prooflayer-mark.png" alt="ProofLayer" className="pl-brand-logo-img" />
+                <span style={{ fontWeight: 600, fontSize: '1.05rem', color: 'var(--pl-warm-white)' }}>ProofLayer</span>
               </div>
-
-              <p className="footer-brand-desc">
-                Deterministic verification for security fixes. Evidence-based. Cryptographically signed. Built for security teams.
+              <p style={{ fontSize: '0.86rem', lineHeight: 1.6, color: 'var(--pl-text-muted)', maxWidth: 280, margin: 0 }}>
+                Vendor-neutral, evidence-based security remediation verification. A fix is a claim until it&apos;s proven.
               </p>
+            </div>
 
-              <div className="footer-copyright-text">
-                © 2026 ProofLayer. All rights reserved.
+            <div>
+              <div className="pl-footer-col-title">Product</div>
+              <div className="pl-footer-links">
+                <button type="button" className="pl-footer-link" onClick={() => scrollTo('proof-studio')}>Proof Studio</button>
+                <button type="button" className="pl-footer-link" onClick={() => scrollTo('workflow')}>5-Stage Workflow</button>
+                <button type="button" className="pl-footer-link" onClick={() => scrollTo('integrations')}>Integrations</button>
+                <button type="button" className="pl-footer-link" onClick={() => onExploreDemo && onExploreDemo()}>Interactive Sandbox</button>
               </div>
             </div>
 
-            {/* Column 2: Product */}
-            <div className="footer-links-col">
-              <h5 className="footer-col-heading">Product</h5>
-              <ul className="footer-links-list">
-                <li><a href="#invariants">Features</a></li>
-                <li><a href="#workflow">How it works</a></li>
-                <li><a href="#security-teams">Use cases</a></li>
-                <li><a href="#roadmap">Roadmap</a></li>
-              </ul>
-            </div>
-
-            {/* Column 3: Resources */}
-            <div className="footer-links-col">
-              <h5 className="footer-col-heading">Resources</h5>
-              <ul className="footer-links-list">
-                <li><a href="#tamper-proof">Documentation</a></li>
-                <li><a href="#tamper-proof">API Reference</a></li>
-                <li><a href="#compliance">Security</a></li>
-                <li><a href="#access">Contact</a></li>
-              </ul>
-            </div>
-
-            {/* Column 4: Glowing Brand Badge with Real ProofLayer Mark */}
-            <div className="footer-badge-col">
-              <div className="footer-claim-card">
-                <img 
-                  src="/prooflayer-mark.png" 
-                  alt="ProofLayer Mark" 
-                  className="footer-claim-mark-img"
-                />
-                <div className="claim-card-text">
-                  <span>A fix isn't a claim</span>
-                  <strong>until it's proven.</strong>
-                </div>
+            <div>
+              <div className="pl-footer-col-title">Developers</div>
+              <div className="pl-footer-links">
+                <button type="button" className="pl-footer-link" onClick={() => onNavigateTab && onNavigateTab('docs')}>Documentation</button>
+                <button type="button" className="pl-footer-link" onClick={() => scrollTo('developers')}>Offline Verifier CLI</button>
+                <button type="button" className="pl-footer-link" onClick={() => scrollTo('cryptographic-trust')}>RFC 8785 + Ed25519</button>
+                <a className="pl-footer-link" href="https://github.com/salman2610/ProofLayer" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
               </div>
             </div>
 
+            <div>
+              <div className="pl-footer-col-title">Trust &amp; Governance</div>
+              <div className="pl-footer-links">
+                <button type="button" className="pl-footer-link" onClick={() => onNavigateTab && onNavigateTab('trust')}>Security Architecture</button>
+                <button type="button" className="pl-footer-link" onClick={() => onOpenSampleProof && onOpenSampleProof()}>Sample Proof Record</button>
+                <button type="button" className="pl-footer-link" onClick={() => scrollTo('use-cases')}>Use Cases</button>
+              </div>
+            </div>
+
+            <div>
+              <div className="pl-footer-col-title">Access</div>
+              <div className="pl-footer-links">
+                <button type="button" className="pl-footer-link" onClick={() => onOpenAuth && onOpenAuth('login')}>Sign in</button>
+                <button type="button" className="pl-footer-link" onClick={() => onOpenAuth && onOpenAuth('personas')}>Role Personas</button>
+                <button type="button" className="pl-footer-link" onClick={() => onExploreDemo && onExploreDemo()}>Launch Demo Workspace</button>
+              </div>
+            </div>
           </div>
 
-          {/* Bottom Bar with Privacy, Terms & Salmanul Faris Attribution */}
-          <div className="footer-sub-bar">
-            
-            <div className="footer-sub-left">
-              <span>© 2026 ProofLayer. All rights reserved.</span>
-            </div>
-
-            <div className="footer-sub-center">
-              <a href="#privacy" className="footer-legal-link">Privacy Policy</a>
-              <span className="footer-bar-dot">•</span>
-              <a href="#terms" className="footer-legal-link">Terms of Service</a>
-            </div>
-
-            {/* EXPLICIT USER REQUIREMENT: Designed and developed by salmanul faris with the name clickable to salman2610.github.io */}
-            <div className="footer-sub-right author-attribution-box">
-              <span className="attribution-label">Designed and developed by</span>
-              <a 
-                href="https://salman2610.github.io" 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="salman-portfolio-link"
-                title="Visit Salmanul Faris's Portfolio"
-              >
-                Salmanul Faris ↗
-              </a>
-            </div>
-
+          <div className="pl-footer-bottom">
+            <span>© {new Date().getFullYear()} ProofLayer · Open-Source Security Remediation Verification</span>
+            <a
+              href="https://salman2610.github.io/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="pl-builder-credit"
+            >
+              <span>Built by <strong>P SALMANUL FARIS</strong></span>
+              <ArrowUpRight size={13} />
+            </a>
+            <span style={{ fontFamily: 'var(--pl-mono)', fontSize: '0.72rem' }}>
+              Proof records certify recorded test integrity — not absence of undiscovered risk.
+            </span>
           </div>
-
         </div>
       </footer>
-
     </div>
   );
 }

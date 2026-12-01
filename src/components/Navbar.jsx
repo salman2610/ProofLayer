@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   ShieldCheck, 
   PlusCircle, 
@@ -9,13 +9,11 @@ import {
   Users,
   LogOut,
   ChevronDown,
-  Terminal,
-  FileText,
-  Lock,
-  LogIn,
+  ExternalLink,
   UserCheck,
-  GitPullRequest,
-  ExternalLink
+  ArrowUpRight,
+  Menu,
+  X
 } from 'lucide-react';
 
 export default function Navbar({ 
@@ -38,6 +36,33 @@ export default function Navbar({
   selectedEnv,
   setSelectedEnv
 }) {
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setIsScrolled(window.scrollY > 24);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const scrollToSection = (sectionId) => {
+    setMobileMenuOpen(false);
+    setActivePublicTab('home');
+    setTimeout(() => {
+      const el = document.getElementById(sectionId);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+      else window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, 60);
+  };
+
+  const ProofLayerMark = () => (
+    <img
+      src="/prooflayer-mark.png"
+      alt="ProofLayer"
+      className="pl-brand-logo-img"
+    />
+  );
+
   const GitHubIcon = () => (
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="gh-icon">
       <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
@@ -46,131 +71,147 @@ export default function Navbar({
 
   if (viewMode === 'public') {
     return (
-      <header className="liquid-glass-nav public-nav">
-        <div className="liquid-nav-container">
-          {/* Brand Logo */}
-          <div 
-            className="clean-logo-link" 
-            onClick={() => { setActivePublicTab('home'); }} 
-            style={{ cursor: 'pointer' }}
-          >
-            <img 
-              src="/prooflayer-logo.png" 
-              alt="ProofLayer — Verify, Validate, Prove" 
-              className="navbar-brand-logo"
-            />
+      <>
+        <header className={`pl-public-header ${isScrolled ? 'is-scrolled' : ''}`}>
+          <div className="pl-nav-inner">
+            <div style={{ display: 'flex', alignItems: 'center', gap: 24 }}>
+              <button
+                type="button"
+                className="pl-brand-lockup"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  setActivePublicTab('home');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+              >
+                <ProofLayerMark />
+                <span className="pl-brand-wordmark">ProofLayer</span>
+              </button>
+
+              <span className="pl-nav-divider" aria-hidden="true" />
+
+              <nav className="pl-nav-links" aria-label="Primary Navigation">
+                <button
+                  type="button"
+                  className={`pl-nav-link ${activePublicTab === 'home' ? 'active' : ''}`}
+                  onClick={() => scrollToSection('proof-studio')}
+                >
+                  <span>Product</span>
+                </button>
+                <button
+                  type="button"
+                  className="pl-nav-link"
+                  onClick={() => scrollToSection('workflow')}
+                >
+                  <span>Workflow</span>
+                </button>
+                <button
+                  type="button"
+                  className="pl-nav-link"
+                  onClick={() => scrollToSection('integrations')}
+                >
+                  <span>Integrations</span>
+                </button>
+                <button
+                  type="button"
+                  className="pl-nav-link"
+                  onClick={() => scrollToSection('developers')}
+                >
+                  <span>Developers</span>
+                </button>
+                <button
+                  type="button"
+                  className={`pl-nav-link ${activePublicTab === 'trust' ? 'active' : ''}`}
+                  onClick={() => { setMobileMenuOpen(false); setActivePublicTab('trust'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                >
+                  <span>Security</span>
+                </button>
+                <button
+                  type="button"
+                  className={`pl-nav-link ${activePublicTab === 'docs' ? 'active' : ''}`}
+                  onClick={() => { setMobileMenuOpen(false); setActivePublicTab('docs'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                >
+                  <span>Docs</span>
+                </button>
+              </nav>
+            </div>
+
+            <div className="pl-nav-actions">
+              {currentUser ? (
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                  <button
+                    type="button"
+                    className="pl-nav-verify-btn"
+                    onClick={() => setViewMode('app')}
+                  >
+                    <Building2 size={14} />
+                    <span>Open Workspace</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="pl-nav-signin"
+                    onClick={onOpenPersonaSwitcher}
+                    title="Switch Role or Persona"
+                  >
+                    <UserCheck size={14} style={{ marginRight: 6, verticalAlign: 'middle' }} />
+                    {currentUser.name.split(' ')[0]}
+                  </button>
+                  <button
+                    type="button"
+                    className="pl-nav-signin"
+                    onClick={onLogout}
+                    title="Sign Out"
+                    aria-label="Sign Out"
+                  >
+                    <LogOut size={15} />
+                  </button>
+                </div>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    className="pl-nav-signin"
+                    onClick={() => onOpenAuthModal('login')}
+                    id="nav-login-btn"
+                  >
+                    Sign in
+                  </button>
+                  <button
+                    type="button"
+                    className="pl-nav-verify-btn"
+                    onClick={() => onExploreDemo && onExploreDemo()}
+                    id="nav-verify-fix-btn"
+                  >
+                    <span>Verify a fix</span>
+                    <ArrowUpRight size={15} />
+                  </button>
+                </>
+              )}
+
+              <button
+                type="button"
+                className="pl-mobile-menu-btn"
+                onClick={() => setMobileMenuOpen((v) => !v)}
+                aria-label="Toggle Menu"
+              >
+                {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
+              </button>
+            </div>
           </div>
+        </header>
 
-          {/* Mockup matching Navigation */}
-          <nav className="liquid-segmented-capsule">
-            <button 
-              className={`liquid-segment-tab ${activePublicTab === 'home' ? 'active' : ''}`}
-              onClick={() => {
-                setActivePublicTab('home');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-            >
-              <span>Product</span>
-            </button>
-            <button 
-              className="liquid-segment-tab"
-              onClick={() => {
-                setActivePublicTab('home');
-                setTimeout(() => {
-                  const el = document.getElementById('workflow');
-                  if (el) el.scrollIntoView({ behavior: 'smooth' });
-                }, 60);
-              }}
-            >
-              <span>How it works</span>
-            </button>
-            <button 
-              className="liquid-segment-tab"
-              onClick={() => {
-                setActivePublicTab('home');
-                setTimeout(() => {
-                  const el = document.getElementById('security-teams') || document.getElementById('outcomes');
-                  if (el) el.scrollIntoView({ behavior: 'smooth' });
-                }, 60);
-              }}
-            >
-              <span>Use cases</span>
-            </button>
-            <button 
-              className={`liquid-segment-tab ${activePublicTab === 'docs' ? 'active' : ''}`}
-              onClick={() => setActivePublicTab('docs')}
-            >
-              <span>Docs</span>
-            </button>
-          </nav>
-
-          {/* Right Action Buttons */}
-          <div className="liquid-nav-actions">
-            {currentUser ? (
-              <div className="nav-user-session">
-                <button 
-                  className="liquid-glass-primary-btn"
-                  onClick={() => setViewMode('app')}
-                >
-                  <Building2 size={15} />
-                  <span>Open {currentOrg?.name || 'Workspace'}</span>
-                </button>
-
-                <button 
-                  className="liquid-glass-btn"
-                  onClick={onOpenPersonaSwitcher}
-                  title="Switch Role or Persona"
-                >
-                  <UserCheck size={14} />
-                  <span>{currentUser.name.split(' ')[0]} ({currentUser.role.replace('_', ' ')})</span>
-                </button>
-
-                <button 
-                  className="liquid-glass-btn icon-btn"
-                  onClick={onLogout}
-                  title="Sign Out"
-                >
-                  <LogOut size={15} />
-                </button>
-              </div>
-            ) : (
-              <div className="nav-guest-actions">
-                <a 
-                  href="https://github.com/salman2610/ProofLayer" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="liquid-glass-btn github-btn"
-                  title="View ProofLayer on GitHub"
-                >
-                  <GitHubIcon />
-                  <span className="hide-on-mobile">GitHub</span>
-                </a>
-
-                <button 
-                  className="liquid-glass-btn login-btn"
-                  onClick={() => onOpenAuthModal('login')}
-                  id="nav-login-btn"
-                >
-                  <LogIn size={14} />
-                  <span>Sign in</span>
-                </button>
-
-                <button 
-                  className="hero-amber-pill-btn nav-demo-pill"
-                  onClick={() => {
-                    const el = document.getElementById('access');
-                    if (el) el.scrollIntoView({ behavior: 'smooth' });
-                    else if (onExploreDemo) onExploreDemo();
-                  }}
-                  id="nav-request-demo-btn"
-                >
-                  <span>Request a demo ➔</span>
-                </button>
-              </div>
-            )}
+        {mobileMenuOpen && (
+          <div className="pl-mobile-drawer">
+            <button type="button" className="pl-nav-link" onClick={() => scrollToSection('proof-studio')}>Product</button>
+            <button type="button" className="pl-nav-link" onClick={() => scrollToSection('workflow')}>Workflow</button>
+            <button type="button" className="pl-nav-link" onClick={() => scrollToSection('integrations')}>Integrations</button>
+            <button type="button" className="pl-nav-link" onClick={() => scrollToSection('developers')}>Developers</button>
+            <button type="button" className="pl-nav-link" onClick={() => { setMobileMenuOpen(false); setActivePublicTab('trust'); }}>Security</button>
+            <button type="button" className="pl-nav-link" onClick={() => { setMobileMenuOpen(false); setActivePublicTab('docs'); }}>Docs</button>
+            <button type="button" className="pl-nav-link" onClick={() => { setMobileMenuOpen(false); onOpenAuthModal('login'); }}>Sign in</button>
           </div>
-        </div>
-      </header>
+        )}
+      </>
     );
   }
 
