@@ -67,7 +67,7 @@ export default function HeroArtifact3D({ onInspectProof }) {
     keyLight.position.set(2.5, 5.5, 4.5);
     scene.add(keyLight);
 
-    const limeRimLight = new THREE.PointLight(0xc8ff1a, 6.8, 16, 1.5);
+    const limeRimLight = new THREE.PointLight(0xff5a1f, 6.8, 16, 1.5);
     limeRimLight.position.set(2.8, -1.7, 1.5);
     scene.add(limeRimLight);
 
@@ -156,7 +156,7 @@ export default function HeroArtifact3D({ onInspectProof }) {
       // Illuminated edge wireframe around each glass slab (offset slightly to prevent Z-fighting)
       const edgeGeo = new THREE.EdgesGeometry(geo);
       const edgeMat = new THREE.LineBasicMaterial({
-        color: i === 0 ? 0xf2ffe0 : 0xc8ff1a,
+        color: i === 0 ? 0xffe6d8 : 0xff5a1f,
         transparent: true,
         opacity: i === 0 ? 0.88 : 0.65 - i * 0.08,
         depthWrite: false
@@ -218,7 +218,7 @@ export default function HeroArtifact3D({ onInspectProof }) {
       blending: THREE.AdditiveBlending,
       uniforms: {
         uTime: { value: 0 },
-        uColor: { value: new THREE.Color(0xc8ff1a) }
+        uColor: { value: new THREE.Color(0xff5a1f) }
       },
       vertexShader: `
         varying vec2 vUv;
@@ -394,7 +394,7 @@ export default function HeroArtifact3D({ onInspectProof }) {
                 GET /api/users/1024/profile<br />
                 <span style={{ color: '#ff6b78' }}>→ 200 OK (Before)</span>
               </div>
-              <div style={{ padding: 12, borderRadius: 10, background: 'rgba(200,255,26,0.1)', border: '1px solid rgba(200,255,26,0.4)', fontFamily: 'var(--pl-mono)', fontSize: '0.72rem' }}>
+              <div style={{ padding: 12, borderRadius: 10, background: 'rgba(255, 90, 31,0.1)', border: '1px solid rgba(255, 90, 31,0.4)', fontFamily: 'var(--pl-mono)', fontSize: '0.72rem' }}>
                 GET /api/users/1024/profile<br />
                 <span style={{ color: 'var(--pl-lime)' }}>→ 403 Forbidden (Retest)</span>
               </div>

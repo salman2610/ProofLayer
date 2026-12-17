@@ -240,7 +240,7 @@ export default function TransformationScene3D() {
       {
         tag: 'LAYER 03 · POST-FIX RETEST',
         title: 'Scoped Verification',
-        accent: '#C8FF1A',
+        accent: '#ff5a1f',
         isRed: false,
         lines: [
           'GET /api/invoices/1001 HTTP/1.1',
@@ -252,7 +252,7 @@ export default function TransformationScene3D() {
       {
         tag: 'LAYER 04 · SIGNED PROOF',
         title: 'Ed25519 Certificate',
-        accent: '#C8FF1A',
+        accent: '#ff5a1f',
         isRed: false,
         lines: [
           'Record: PL-PROOF-BOLA-8D7F9B1E',
@@ -282,7 +282,7 @@ export default function TransformationScene3D() {
         side: THREE.DoubleSide
       });
       const edgeMat = new THREE.LineBasicMaterial({
-        color: i < 2 ? 0xff4d5e : 0xc8ff1a,
+        color: i < 2 ? 0xff4d5e : 0xff5a1f,
         transparent: true,
         opacity: 0,
         depthWrite: false
@@ -306,7 +306,7 @@ export default function TransformationScene3D() {
       blending: THREE.AdditiveBlending,
       uniforms: {
         uOpacity: { value: 0 },
-        uColor: { value: new THREE.Color(0xc8ff1a) }
+        uColor: { value: new THREE.Color(0xff5a1f) }
       },
       vertexShader: `
         varying vec2 vUv;
@@ -336,7 +336,7 @@ export default function TransformationScene3D() {
     // 4. Stage E & F: Lime Verification Ring
     const ringGeo = new THREE.TorusGeometry(2.15, 0.025, 12, 96);
     const ringMat = new THREE.MeshBasicMaterial({
-      color: 0xc8ff1a,
+      color: 0xff5a1f,
       transparent: true,
       opacity: 0
     });
@@ -387,7 +387,7 @@ export default function TransformationScene3D() {
     window.addEventListener('resize', onResize);
 
     const redColor = new THREE.Color(0xff3b4e);
-    const limeColor = new THREE.Color(0xc8ff1a);
+    const limeColor = new THREE.Color(0xff5a1f);
     const clock = new THREE.Clock();
     let rafId = null;
 
@@ -505,7 +505,7 @@ export default function TransformationScene3D() {
           {webglReady ? (
             <canvas ref={canvasRef} style={{ width: '100%', height: '100%', display: 'block' }} aria-label="Scroll-driven 3D transformation from vulnerability finding to signed proof" />
           ) : (
-            <div style={{ width: '100%', height: '100%', background: 'radial-gradient(circle at 70% 50%, rgba(200,255,26,0.12), #060708 68%)' }} />
+            <div style={{ width: '100%', height: '100%', background: 'radial-gradient(circle at 70% 50%, rgba(255, 90, 31,0.12), #060708 68%)' }} />
           )}
         </div>
 

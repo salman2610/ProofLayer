@@ -1,0 +1,976 @@
+/* ==========================================================================
+   PROOFLAYER — MONUMENT-GRADE BRUTALIST SCROLL & KINETIC DESIGN SYSTEM
+   Palette: #050706 (Ink), #0B0F0C (Obsidian), #EEE3D1 (Cream), #C6F432 (Lime)
+   ========================================================================== */
+
+:root {
+  --rail: 56px;
+  --ink: #050706;
+  --obsidian: #0B0F0C;
+  --forest: #131D17;
+  --cream: #EEE3D1;
+  --lime: #C6F432;
+  --amber: #F5B731;
+  --red: #FF4D4D;
+  --slate: #9AA3AD;
+}
+
+body.pl-brutalist-active {
+  margin: 0 !important;
+  background: var(--obsidian) !important;
+  color: var(--cream) !important;
+  font: 400 18px/1.5 "Inter Tight", system-ui, sans-serif !important;
+  overflow-x: clip !important;
+}
+
+body.pl-brutalist-active #glow,
+body.pl-brutalist-active::before,
+body.pl-brutalist-active .pl-public-header {
+  display: none !important;
+}
+
+.pl-brutalist-root {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  padding-left: var(--rail);
+  background: var(--obsidian);
+  color: var(--cream);
+  font: 400 18px/1.5 "Inter Tight", system-ui, sans-serif;
+}
+
+.pl-brutalist-root *,
+.pl-brutalist-root *::before,
+.pl-brutalist-root *::after {
+  box-sizing: border-box;
+}
+
+.pl-brutalist-root h1,
+.pl-brutalist-root h2,
+.pl-brutalist-root h3,
+.pl-brutalist-root p,
+.pl-brutalist-root ul,
+.pl-brutalist-root ol {
+  margin: 0;
+  padding: 0;
+}
+
+.pl-brutalist-root li {
+  list-style: none;
+}
+
+/* ==========================================================================
+   MORPHING FULLSCREEN-TO-SIDEBAR LIME RAIL PRELOADER
+   ========================================================================== */
+.pl-brutalist-root .rail {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--rail);
+  background: var(--lime);
+  z-index: 60;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0;
+  border-right: 2px solid var(--ink);
+  overflow: hidden;
+  will-change: width;
+}
+
+.pl-rail-chrome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  width: 100%;
+  will-change: opacity;
+}
+
+.pl-rail-loader {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 32px;
+  pointer-events: none;
+  background: var(--lime) repeating-linear-gradient(115deg, transparent 0 28px, rgba(5, 7, 6, 0.08) 28px 29px);
+}
+
+.pl-rail-loader-brand {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.pl-rail-loader-logo {
+  width: 68px;
+  height: 68px;
+  border-radius: 14px;
+  object-fit: cover;
+  border: 2px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.pl-rail-loader-title {
+  font-family: "Anton", Impact, sans-serif;
+  font-size: clamp(42px, 6vw, 84px);
+  line-height: 0.88;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.pl-rail-loader-pct {
+  font-family: "Anton", Impact, sans-serif;
+  font-size: clamp(64px, 11vw, 150px);
+  line-height: 0.84;
+  color: var(--ink);
+}
+
+.pl-rail-loader-bar {
+  width: min(360px, 70vw);
+  height: 6px;
+  background: rgba(5, 7, 6, 0.18);
+  position: relative;
+  overflow: hidden;
+}
+
+.pl-rail-loader-bar-fill {
+  height: 100%;
+  background: var(--ink);
+  width: 0%;
+}
+
+.pl-rail-loader-hash {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+  opacity: 0.85;
+}
+
+.pl-rail-loader-stage {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border: 1.5px solid var(--ink);
+  color: var(--ink);
+  background: rgba(238, 227, 209, 0.25);
+}
+
+.pl-rail-loader-tagline {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(20px, 2vw, 28px);
+  color: var(--ink);
+  opacity: 0.88;
+}
+
+.pl-pre-corner {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-color: var(--ink);
+  border-style: solid;
+  opacity: 0.7;
+}
+
+.pl-pre-corner.tl { top: 24px; left: 24px; border-width: 2px 0 0 2px; }
+.pl-pre-corner.tr { top: 24px; right: 24px; border-width: 2px 2px 0 0; }
+.pl-pre-corner.bl { bottom: 24px; left: 24px; border-width: 0 0 2px 2px; }
+.pl-pre-corner.br { bottom: 24px; right: 24px; border-width: 0 2px 2px 0; }
+
+/* Kinetic Char Mask */
+.pl-char-wrap {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.pl-char {
+  display: inline-block;
+  will-change: transform;
+  transform-origin: 50% 100%;
+}
+
+/* Velocity-Reactive Marquee Ticker */
+.pl-b-ticker {
+  position: relative;
+  overflow: hidden;
+  background: var(--lime);
+  color: var(--ink);
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  padding: 14px 0;
+  white-space: nowrap;
+}
+
+.pl-b-ticker-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 36px;
+  will-change: transform;
+  font-family: "Anton", Impact, sans-serif;
+  font-size: clamp(20px, 2.4vw, 32px);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.pl-b-ticker-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  background: var(--ink);
+}
+
+/* ==========================================================================
+   TYPOGRAPHY & KINETIC MASKS
+   ========================================================================== */
+.pl-brutalist-root .D {
+  font-family: "Anton", Impact, sans-serif;
+  font-weight: 400;
+  line-height: 0.89;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+.pl-brutalist-root .S {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(22px, 2.1vw, 32px);
+  line-height: 1.25;
+}
+
+.pl-brutalist-root .k {
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.pl-velocity-skew {
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.pl-line-mask {
+  display: block;
+  overflow: hidden;
+}
+
+.pl-line-inner {
+  display: block;
+  will-change: transform;
+}
+
+/* Brutalist CTA Button */
+.pl-brutalist-root .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 28px;
+  background: var(--lime);
+  color: var(--ink) !important;
+  font-family: "Anton", Impact, sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  text-transform: uppercase;
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  border: 2px solid var(--lime);
+  border-radius: 0;
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
+}
+
+.pl-brutalist-root .btn:hover {
+  background: var(--cream);
+  border-color: var(--cream);
+  transform: translate(-2px, -2px);
+}
+
+.pl-brutalist-root .btn-dark {
+  background: var(--ink);
+  color: var(--cream) !important;
+  border-color: var(--ink);
+}
+
+.pl-brutalist-root .btn-dark:hover {
+  background: var(--lime);
+  color: var(--ink) !important;
+  border-color: var(--ink);
+}
+
+.pl-brutalist-root .btn-outline {
+  background: transparent;
+  color: var(--cream) !important;
+  border: 2px solid rgba(238, 227, 209, 0.35);
+}
+
+.pl-brutalist-root .btn-outline:hover {
+  background: var(--cream);
+  color: var(--ink) !important;
+  border-color: var(--cream);
+}
+
+/* ==========================================================================
+   FIXED LIME LEFT RAIL + SLIDE-OUT SPLIT MENU + DIFFERENCE CURSOR
+   ========================================================================== */
+.pl-brutalist-root .rail {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--rail);
+  background: var(--lime);
+  z-index: 60;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0;
+  border-right: 2px solid var(--ink);
+}
+
+.pl-brutalist-root #fill {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 5px;
+  height: 0%;
+  background: var(--ink);
+}
+
+.pl-brutalist-root .rail b {
+  font-family: "Anton", sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: 0.06em;
+  text-align: center;
+  color: var(--ink);
+  text-transform: uppercase;
+  cursor: pointer;
+  user-select: none;
+}
+
+.pl-brutalist-root #mt {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  position: relative;
+}
+
+.pl-brutalist-root #mt i {
+  position: absolute;
+  left: 5px;
+  right: 5px;
+  height: 3px;
+  background: var(--ink);
+  transition: transform 0.25s ease, top 0.25s ease;
+}
+
+.pl-brutalist-root #mt i:nth-child(1) { top: 12px; }
+.pl-brutalist-root #mt i:nth-child(2) { top: 21px; }
+body.mo .pl-brutalist-root #mt i:nth-child(1) { top: 16px; transform: rotate(45deg); }
+body.mo .pl-brutalist-root #mt i:nth-child(2) { top: 16px; transform: rotate(-45deg); }
+
+.pl-brutalist-root .rail span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.pl-brutalist-root #menu {
+  position: fixed;
+  inset: 0 0 0 var(--rail);
+  z-index: 55;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  clip-path: inset(0 0 100% 0);
+  pointer-events: none;
+  transition: clip-path 0.55s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+body.mo .pl-brutalist-root #menu {
+  clip-path: inset(0);
+  pointer-events: auto;
+}
+
+.pl-brutalist-root #menu .ml {
+  background: var(--lime) repeating-linear-gradient(115deg, transparent 0 22px, rgba(5, 7, 6, 0.14) 22px 23px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 7%;
+  gap: 8px;
+}
+
+.pl-brutalist-root #menu .ml button {
+  font-family: "Anton", sans-serif;
+  font-size: clamp(40px, 6.5vw, 96px);
+  line-height: 0.98;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.pl-brutalist-root #menu .ml button:hover {
+  transform: translateX(14px);
+}
+
+.pl-brutalist-root #menu .mr {
+  background: var(--obsidian);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 32px;
+  padding: 0 7%;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--lime);
+}
+
+/* ==========================================================================
+   01 — DIAGONAL HERO SECTION
+   ========================================================================== */
+.pl-brutalist-root .pl-b-hero {
+  position: relative;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  background: linear-gradient(112deg, var(--forest) 0%, var(--forest) 54%, var(--obsidian) 54%, var(--obsidian) 100%);
+  border-bottom: 2px solid var(--ink);
+  overflow: hidden;
+}
+
+.pl-brutalist-root .pl-b-hero-left {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(32px, 5vw, 68px);
+}
+
+.pl-brutalist-root .pl-b-hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.pl-brutalist-root .pl-b-hero-kicker {
+  max-width: 34ch;
+}
+
+.pl-brutalist-root .pl-b-hero-kicker p + p {
+  margin-top: 10px;
+  font-size: 15px;
+  color: #9aa79f;
+}
+
+.pl-brutalist-root .pl-b-utc {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--lime);
+  border: 1px solid rgba(198, 244, 50, 0.4);
+  padding: 6px 10px;
+  white-space: nowrap;
+}
+
+.pl-brutalist-root .pl-b-hero-title {
+  margin: 36px 0 28px;
+}
+
+.pl-brutalist-root .pl-b-hero-title h1 {
+  font-family: "Anton", Impact, sans-serif;
+  font-size: clamp(54px, 7.6vw, 128px);
+  font-weight: 400;
+  line-height: 0.88;
+  text-transform: uppercase;
+  color: var(--cream);
+}
+
+.pl-brutalist-root .pl-b-hero-title h1 em {
+  font-style: normal;
+  color: var(--lime);
+}
+
+.pl-brutalist-root .pl-b-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.pl-brutalist-root .pl-b-hero-right {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(24px, 4vw, 56px);
+  background: var(--lime) repeating-linear-gradient(115deg, transparent 0 22px, rgba(5, 7, 6, 0.14) 22px 23px);
+  border-left: 2px solid var(--ink);
+  will-change: clip-path, transform;
+}
+
+.pl-brutalist-root .pl-b-hero-arrow {
+  position: absolute;
+  top: 24px;
+  right: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  background: transparent;
+  border: 2px solid var(--ink);
+  font-family: "Anton", sans-serif;
+  font-size: clamp(32px, 3.6vw, 52px);
+  line-height: 1;
+  color: var(--ink);
+  cursor: pointer;
+  z-index: 5;
+  transition: background 0.22s ease, color 0.22s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease;
+}
+
+.pl-brutalist-root .pl-b-hero-arrow-label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.pl-brutalist-root .pl-b-hero-arrow-glyph {
+  display: inline-block;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pl-brutalist-root .pl-b-hero-arrow:hover {
+  background: var(--ink);
+  color: var(--lime);
+  box-shadow: 6px 6px 0 rgba(5, 7, 6, 0.28);
+  transform: translate(-2px, -2px);
+}
+
+.pl-brutalist-root .pl-b-hero-arrow:hover .pl-b-hero-arrow-glyph {
+  transform: translateX(8px);
+}
+
+.pl-brutalist-root .pl-b-card-frame {
+  width: 100%;
+  max-width: 520px;
+  background: var(--obsidian);
+  border: 2px solid var(--ink);
+  box-shadow: 14px 14px 0 var(--ink);
+  padding: 20px;
+  color: var(--cream);
+  will-change: transform;
+}
+
+/* ==========================================================================
+   02 — RETEST SECTION
+   ========================================================================== */
+.pl-brutalist-root .pl-b-retest {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+  padding: clamp(72px, 9vw, 132px) clamp(32px, 5vw, 68px);
+  background: var(--obsidian);
+  border-bottom: 2px solid rgba(238, 227, 209, 0.12);
+}
+
+.pl-brutalist-root .pl-b-retest .D {
+  font-size: clamp(48px, 6.2vw, 98px);
+  margin-bottom: 20px;
+}
+
+.pl-brutalist-root .pl-b-diff-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.pl-brutalist-root .pl-b-diff-box {
+  padding: 22px 24px;
+  border: 2px solid rgba(238, 227, 209, 0.22);
+  background: #0f1612;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 14px;
+  line-height: 1.65;
+  will-change: transform, opacity;
+}
+
+.pl-brutalist-root .pl-b-diff-box.is-bad {
+  border-color: var(--red);
+  background: rgba(255, 77, 77, 0.08);
+}
+
+.pl-brutalist-root .pl-b-diff-box.is-good {
+  border-color: var(--lime);
+  background: rgba(198, 244, 50, 0.08);
+}
+
+/* ==========================================================================
+   03 — SCROLL-DRIVEN PINNED COLOR-BLOCKING VERDICTS STAGE
+   ========================================================================== */
+.pl-brutalist-root .pl-b-verdict-stage {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(28px, 4vw, 64px);
+  align-items: center;
+  padding: clamp(48px, 6vw, 88px) clamp(32px, 5vw, 68px);
+  color: var(--ink);
+  transition: background-color 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  border-bottom: 2px solid var(--ink);
+}
+
+.pl-brutalist-root .pl-b-verdict-stage .D {
+  font-size: clamp(48px, 6.4vw, 108px);
+  color: var(--ink);
+  margin-bottom: 28px;
+}
+
+.pl-brutalist-root .pl-b-roster {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.pl-brutalist-root .pl-b-roster-btn {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid rgba(5, 7, 6, 0.2);
+  padding: 10px 0;
+  text-align: left;
+  cursor: pointer;
+  color: var(--ink);
+  opacity: 0.34;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.pl-brutalist-root .pl-b-roster-btn.is-active {
+  opacity: 1;
+  transform: translateX(10px);
+}
+
+.pl-brutalist-root .pl-b-roster-num {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.pl-brutalist-root .pl-b-roster-name {
+  font-family: "Anton", sans-serif;
+  font-size: clamp(26px, 3vw, 44px);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.pl-brutalist-root .pl-b-roster-desc {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.45;
+  max-width: 38ch;
+  min-height: 54px;
+}
+
+/* ==========================================================================
+   04 — SIGNED PROOF (CREAM ARCHITECTURAL GRID BAND)
+   ========================================================================== */
+.pl-brutalist-root .pl-b-signed {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+  padding: clamp(72px, 9vw, 132px) clamp(32px, 5vw, 68px);
+  background-color: var(--cream);
+  color: var(--ink);
+  background-image:
+    linear-gradient(90deg, rgba(5, 7, 6, 0.14) 1px, transparent 1px),
+    linear-gradient(rgba(5, 7, 6, 0.14) 1px, transparent 1px);
+  background-size: 33.33% 100%, 100% 50%;
+  border-bottom: 2px solid var(--ink);
+}
+
+.pl-brutalist-root .pl-b-signed .D {
+  font-size: clamp(48px, 6.4vw, 102px);
+  color: var(--ink);
+  margin-bottom: 20px;
+}
+
+.pl-brutalist-root .pl-b-signed pre {
+  margin: 22px 0 28px;
+  padding: 18px 20px;
+  background: var(--ink);
+  color: var(--lime);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 14px;
+  line-height: 1.65;
+  overflow-x: auto;
+}
+
+.pl-brutalist-root .pl-b-cert-card {
+  background: var(--obsidian);
+  color: var(--cream);
+  border: 2px solid var(--ink);
+  box-shadow: 12px 12px 0 var(--ink);
+  padding: 28px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+/* ==========================================================================
+   05 — THREE COLOR CTA BANDS
+   ========================================================================== */
+.pl-brutalist-root .pl-b-bands {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.pl-brutalist-root .pl-b-band {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: clamp(28px, 4vw, 48px) clamp(32px, 5vw, 68px);
+  color: var(--ink);
+  border: 0;
+  border-bottom: 2px solid var(--ink);
+  cursor: pointer;
+  text-align: left;
+  transition: padding-left 0.2s ease;
+  will-change: transform;
+}
+
+.pl-brutalist-root .pl-b-band:hover {
+  padding-left: calc(clamp(32px, 5vw, 68px) + 14px);
+}
+
+.pl-brutalist-root .pl-b-band .D {
+  font-size: clamp(38px, 6.2vw, 96px);
+}
+
+/* ==========================================================================
+   06 — BLACK EDITORIAL FOOTER
+   ========================================================================== */
+.pl-brutalist-root .pl-b-footer {
+  background: var(--ink);
+  color: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 40px;
+  padding: clamp(56px, 7vw, 96px) clamp(32px, 5vw, 68px);
+}
+
+.pl-brutalist-root .pl-b-footer .D {
+  font-size: clamp(64px, 13vw, 200px);
+  color: var(--cream);
+}
+
+.pl-brutalist-root .pl-b-footer h3 {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  color: var(--lime);
+}
+
+.pl-brutalist-root .pl-b-footer ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pl-brutalist-root .pl-b-footer button {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: #9aa79f;
+  font-family: "Inter Tight", sans-serif;
+  font-size: 16px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.pl-brutalist-root .pl-b-footer button:hover {
+  color: var(--lime);
+}
+
+.pl-brutalist-root .pl-b-footer-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.pl-brutalist-root .pl-b-footer-logo {
+  height: 44px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.pl-brutalist-root .pl-b-builder-credit {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 8px 14px;
+  border: 1px solid rgba(198, 244, 50, 0.35);
+  background: rgba(198, 244, 50, 0.06);
+  color: var(--cream);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.pl-brutalist-root .pl-b-builder-credit:hover {
+  background: var(--lime);
+  border-color: var(--lime);
+  color: var(--ink);
+}
+
+/* Noise & Difference Cursor */
+.pl-brutalist-root #gr {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.08;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
+}
+
+.pl-brutalist-root #cur {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border-radius: 50%;
+  background: #fff;
+  mix-blend-mode: difference;
+  z-index: 9999;
+  pointer-events: none;
+  transition: width 0.2s, height 0.2s, margin 0.2s;
+}
+
+.pl-brutalist-root #cur.hv {
+  width: 52px;
+  height: 52px;
+  margin: -26px 0 0 -26px;
+}
+
+@media (hover: none) {
+  .pl-brutalist-root #cur { display: none; }
+}
+
+@media (max-width: 1080px) {
+  .pl-brutalist-root .pl-b-hero,
+  .pl-brutalist-root .pl-b-retest,
+  .pl-brutalist-root .pl-b-verdict-stage,
+  .pl-brutalist-root .pl-b-signed {
+    grid-template-columns: 1fr;
+  }
+
+  .pl-brutalist-root .pl-b-hero-right {
+    border-left: 0;
+    border-top: 2px solid var(--ink);
+    padding-top: 88px;
+  }
+
+  .pl-brutalist-root .pl-b-verdict-stage {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 680px) {
+  :root { --rail: 44px; }
+
+  .pl-brutalist-root .pl-b-hero-top {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .pl-brutalist-root .pl-b-hero-title h1 {
+    font-size: clamp(42px, 13vw, 68px);
+  }
+
+  .pl-brutalist-root .pl-b-hero-arrow {
+    top: 16px;
+    right: 16px;
+    padding: 8px 14px;
+    font-size: 26px;
+  }
+
+  .pl-brutalist-root .pl-b-hero-right {
+    padding: 76px 16px 28px;
+  }
+
+  .pl-brutalist-root .pl-b-card-frame {
+    padding: 12px;
+    box-shadow: 8px 8px 0 var(--ink);
+  }
+
+  .pl-brutalist-root .pl-b-retest,
+  .pl-brutalist-root .pl-b-verdict-stage,
+  .pl-brutalist-root .pl-b-signed,
+  .pl-brutalist-root .pl-b-footer {
+    padding: 48px 18px;
+  }
+
+  .pl-brutalist-root .pl-b-band {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 28px 18px;
+  }
+
+  .pl-brutalist-root #menu { grid-template-columns: 1fr; }
+  .pl-brutalist-root #menu .mr { display: none; }
+}

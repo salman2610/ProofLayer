@@ -47,7 +47,7 @@ export default function FinalArtifact3D() {
     const ambient = new THREE.AmbientLight(0xffffff, 0.35);
     scene.add(ambient);
 
-    const limeLight = new THREE.PointLight(0xc8ff1a, 4.5, 16, 1.5);
+    const limeLight = new THREE.PointLight(0xff5a1f, 4.5, 16, 1.5);
     limeLight.position.set(0, 0, 3);
     scene.add(limeLight);
 
@@ -73,7 +73,7 @@ export default function FinalArtifact3D() {
         clearcoat: 1
       });
       const edgeMat = new THREE.LineBasicMaterial({
-        color: 0xc8ff1a,
+        color: 0xff5a1f,
         transparent: true,
         opacity: 0.45,
         depthWrite: false
@@ -99,7 +99,7 @@ export default function FinalArtifact3D() {
     const particleSprite = new THREE.CanvasTexture(createSoftParticleTexture());
     const pMat = new THREE.PointsMaterial({
       map: particleSprite,
-      color: 0xc8ff1a,
+      color: 0xff5a1f,
       size: 0.14,
       transparent: true,
       opacity: 0.55,

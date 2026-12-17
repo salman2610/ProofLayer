@@ -102,28 +102,26 @@ export default function FindingsCockpit({
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem' }}>
       
-      {/* Banner / Value Proposition with Apple Liquid Glass Design */}
+      {/* Banner / Value Proposition */}
       <div className="liquid-glass-banner" style={{
-        background: 'linear-gradient(135deg, rgba(46, 19, 58, 0.65) 0%, rgba(22, 8, 28, 0.75) 100%)',
-        backdropFilter: 'blur(28px) saturate(190%)',
-        WebkitBackdropFilter: 'blur(28px) saturate(190%)',
-        border: '1px solid rgba(255, 255, 255, 0.14)',
-        borderRadius: '20px',
+        background: 'linear-gradient(135deg, #131D17 0%, #0B0F0C 100%)',
+        border: '2px solid rgba(238, 227, 209, 0.22)',
+        borderRadius: '2px',
         padding: '2rem 2.25rem',
         position: 'relative',
         overflow: 'hidden',
-        boxShadow: 'inset 0 1px 1px rgba(255, 255, 255, 0.2), 0 20px 60px rgba(0, 0, 0, 0.4)'
+        boxShadow: '8px 8px 0 #050706'
       }}>
         <div style={{ position: 'relative', zIndex: 2, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1.5rem' }}>
           <div style={{ maxWidth: '820px' }}>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', color: '#F6C453', fontSize: '0.8rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.5rem' }}>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', color: '#C6F432', fontFamily: 'var(--m)', fontSize: '0.78rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '0.6rem' }}>
               <Sparkles size={14} />
               Evidence-Based Verification Layer
             </div>
-            <h1 style={{ fontSize: '1.85rem', fontWeight: 800, letterSpacing: '-0.025em', color: '#FBEFE6', marginBottom: '0.6rem' }}>
+            <h1 style={{ fontFamily: "'Anton', Impact, sans-serif", fontSize: 'clamp(1.8rem, 3vw, 2.5rem)', fontWeight: 400, letterSpacing: '0.01em', textTransform: 'uppercase', color: '#EEE3D1', marginBottom: '0.65rem', lineHeight: 0.96 }}>
               A closed ticket is not proof that the risk has been eliminated.
             </h1>
-            <p style={{ color: '#BBA3C4', fontSize: '0.96rem', lineHeight: 1.6, margin: 0 }}>
+            <p style={{ color: '#9AA79F', fontSize: '0.96rem', lineHeight: 1.6, margin: 0 }}>
               ProofLayer captures original pentest evidence, enforces deterministic security invariants, checks for naive-fix regressions & alternate attack paths, and issues audit-ready cryptographic proof records.
             </p>
           </div>

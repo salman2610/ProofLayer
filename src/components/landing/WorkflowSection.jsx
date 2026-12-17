@@ -223,7 +223,7 @@ export default function WorkflowSection({ onExploreDemo }) {
               <div
                 style={{
                   borderRadius: 16,
-                  border: '1px solid rgba(200, 255, 26, 0.24)',
+                  border: '1px solid rgba(255, 90, 31, 0.24)',
                   background: 'rgba(6, 8, 10, 0.88)',
                   padding: 24,
                   position: 'relative',
@@ -245,8 +245,8 @@ export default function WorkflowSection({ onExploreDemo }) {
                   <defs>
                     <linearGradient id="wfGrad" x1="0" y1="0" x2="1" y2="0">
                       <stop offset="0%" stopColor="rgba(244,241,234,0.18)" />
-                      <stop offset="50%" stopColor="#c8ff1a" />
-                      <stop offset="100%" stopColor="rgba(200,255,26,0.25)" />
+                      <stop offset="50%" stopColor="#ff5a1f" />
+                      <stop offset="100%" stopColor="rgba(255, 90, 31,0.25)" />
                     </linearGradient>
                   </defs>
                   <line x1="24" y1="55" x2="436" y2="55" stroke="rgba(244,241,234,0.14)" strokeWidth="1.5" strokeDasharray="4 6" />
@@ -258,21 +258,21 @@ export default function WorkflowSection({ onExploreDemo }) {
                     return (
                       <g key={s.key}>
                         {current && (
-                          <circle cx={cx} cy="55" r="22" fill="rgba(200,255,26,0.14)" stroke="rgba(200,255,26,0.5)" strokeWidth="1" />
+                          <circle cx={cx} cy="55" r="22" fill="rgba(255, 90, 31,0.14)" stroke="rgba(255, 90, 31,0.5)" strokeWidth="1" />
                         )}
                         <circle
                           cx={cx}
                           cy="55"
                           r={current ? 11 : 7}
-                          fill={reached ? '#c8ff1a' : '#14181e'}
-                          stroke={reached ? '#c8ff1a' : 'rgba(244,241,234,0.28)'}
+                          fill={reached ? '#ff5a1f' : '#14181e'}
+                          stroke={reached ? '#ff5a1f' : 'rgba(244,241,234,0.28)'}
                           strokeWidth="2"
                         />
                         <text
                           x={cx}
                           y="95"
                           textAnchor="middle"
-                          fill={current ? '#c8ff1a' : 'rgba(244,241,234,0.5)'}
+                          fill={current ? '#ff5a1f' : 'rgba(244,241,234,0.5)'}
                           fontSize="10"
                           fontFamily="JetBrains Mono, monospace"
                         >
@@ -291,8 +291,8 @@ export default function WorkflowSection({ onExploreDemo }) {
                       style={{
                         padding: '8px 12px',
                         borderRadius: 8,
-                        background: i === stage.visualLines.length - 1 ? 'rgba(200,255,26,0.09)' : 'rgba(244,241,234,0.03)',
-                        border: i === stage.visualLines.length - 1 ? '1px solid rgba(200,255,26,0.35)' : '1px solid rgba(244,241,234,0.06)',
+                        background: i === stage.visualLines.length - 1 ? 'rgba(255, 90, 31,0.09)' : 'rgba(244,241,234,0.03)',
+                        border: i === stage.visualLines.length - 1 ? '1px solid rgba(255, 90, 31,0.35)' : '1px solid rgba(244,241,234,0.06)',
                         color: i === stage.visualLines.length - 1 ? 'var(--pl-lime)' : '#d4d9d5'
                       }}
                     >

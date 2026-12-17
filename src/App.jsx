@@ -1,5 +1,9 @@
 import React, { useState, useEffect } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Navbar from './components/Navbar.jsx';
+
+gsap.registerPlugin(ScrollTrigger);
 import PublicLandingPage from './components/PublicLandingPage.jsx';
 import TrustSecurityView from './components/TrustSecurityView.jsx';
 import DocumentationView from './components/DocumentationView.jsx';
@@ -265,6 +269,47 @@ export default function App() {
     setActiveAppTab(initialTab);
     setViewMode('app');
   };
+
+  // GSAP Typographic & Scroll-Triggered Animations for Dashboard & Inner Views
+  useEffect(() => {
+    if (viewMode === 'public' && activePublicTab === 'home') return;
+
+    const ctx = gsap.context(() => {
+      gsap.from('.liquid-glass-banner h1, .demo-header-banner h2, .trust-view h1, .docs-view h1', {
+        y: 26,
+        opacity: 0,
+        duration: 0.65,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity'
+      });
+
+      gsap.from('.panel-card, .trust-card, .doc-card, .sandbox-card', {
+        y: 24,
+        opacity: 0,
+        duration: 0.55,
+        stagger: 0.06,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity'
+      });
+
+      gsap.utils.toArray('.finding-item, .panel-card h2, .trust-view h2, .docs-view h2').forEach((el) => {
+        gsap.from(el, {
+          y: 20,
+          opacity: 0,
+          duration: 0.55,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 90%',
+            once: true
+          }
+        });
+      });
+    });
+
+    return () => ctx.revert();
+  }, [viewMode, activeAppTab, activePublicTab]);
 
   return (
     <div className="app-container">

@@ -87,7 +87,7 @@ export default function CryptoTrustVisual3D({ phase = 'verified', isTampered = f
     pGeo.setAttribute('position', new THREE.BufferAttribute(livePositions, 3));
     const pMat = new THREE.PointsMaterial({
       map: particleSprite,
-      color: 0xc8ff1a,
+      color: 0xff5a1f,
       size: 0.15,
       transparent: true,
       opacity: 0.92,
@@ -102,7 +102,7 @@ export default function CryptoTrustVisual3D({ phase = 'verified', isTampered = f
     // Inner geometric proof octahedron
     const octGeo = new THREE.OctahedronGeometry(0.95, 1);
     const octMat = new THREE.MeshBasicMaterial({
-      color: 0xc8ff1a,
+      color: 0xff5a1f,
       wireframe: true,
       transparent: true,
       opacity: 0.34
@@ -115,7 +115,7 @@ export default function CryptoTrustVisual3D({ phase = 'verified', isTampered = f
     // Outer orbital hash ring
     const ringGeo = new THREE.TorusGeometry(2.45, 0.012, 8, 96);
     const ringMat = new THREE.MeshBasicMaterial({
-      color: 0xc8ff1a,
+      color: 0xff5a1f,
       transparent: true,
       opacity: 0.32
     });
@@ -134,7 +134,7 @@ export default function CryptoTrustVisual3D({ phase = 'verified', isTampered = f
     };
     window.addEventListener('resize', onResize);
 
-    const limeColor = new THREE.Color(0xc8ff1a);
+    const limeColor = new THREE.Color(0xff5a1f);
     const redColor = new THREE.Color(0xff3b4e);
     const amberColor = new THREE.Color(0xf5b638);
     const clock = new THREE.Clock();

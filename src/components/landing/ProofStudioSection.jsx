@@ -57,7 +57,7 @@ export default function ProofStudioSection({ onExploreDemo, onOpenSampleProof })
                 background:
                   mode === 'before'
                     ? 'linear-gradient(90deg, transparent, rgba(255,59,78,0.16), transparent)'
-                    : 'linear-gradient(90deg, transparent, rgba(200,255,26,0.16), transparent)',
+                    : 'linear-gradient(90deg, transparent, rgba(255, 90, 31,0.16), transparent)',
                 animation: 'pl-scan-sweep 0.45s ease-out forwards'
               }}
             />
@@ -115,8 +115,8 @@ export default function ProofStudioSection({ onExploreDemo, onOpenSampleProof })
                   style={{
                     padding: '14px 16px',
                     borderRadius: 12,
-                    border: mode === 'before' ? '1px solid rgba(255,59,78,0.45)' : '1px solid rgba(200,255,26,0.48)',
-                    background: mode === 'before' ? 'rgba(255,59,78,0.12)' : 'rgba(200,255,26,0.1)',
+                    border: mode === 'before' ? '1px solid rgba(255,59,78,0.45)' : '1px solid rgba(255, 90, 31,0.48)',
+                    background: mode === 'before' ? 'rgba(255,59,78,0.12)' : 'rgba(255, 90, 31,0.1)',
                     display: 'flex',
                     alignItems: 'center',
                     gap: 10
@@ -125,7 +125,7 @@ export default function ProofStudioSection({ onExploreDemo, onOpenSampleProof })
                   {mode === 'before' ? (
                     <ShieldAlert size={20} color="#ff3b4e" />
                   ) : (
-                    <ShieldCheck size={20} color="#c8ff1a" />
+                    <ShieldCheck size={20} color="#ff5a1f" />
                   )}
                   <div>
                     <div style={{ fontFamily: 'var(--pl-mono)', fontSize: '0.78rem', fontWeight: 700, color: mode === 'before' ? 'var(--pl-red)' : 'var(--pl-lime)' }}>
@@ -170,7 +170,7 @@ export default function ProofStudioSection({ onExploreDemo, onOpenSampleProof })
                     return (
                       <div key={inv.label} style={{ display: 'flex', gap: 8, alignItems: 'flex-start', fontSize: '0.78rem', color: 'var(--pl-text-secondary)' }}>
                         {passed ? (
-                          <CheckCircle2 size={15} color="#c8ff1a" style={{ flexShrink: 0, marginTop: 2 }} />
+                          <CheckCircle2 size={15} color="#ff5a1f" style={{ flexShrink: 0, marginTop: 2 }} />
                         ) : (
                           <XCircle size={15} color="#ff3b4e" style={{ flexShrink: 0, marginTop: 2 }} />
                         )}
@@ -226,7 +226,7 @@ X-Actor-Role: tenant_b_member
                 )}
 
                 {(mode === 'after' || mode === 'diff') && (
-                  <div className="pl-http-panel" style={{ borderColor: 'rgba(200, 255, 26, 0.42)' }}>
+                  <div className="pl-http-panel" style={{ borderColor: 'rgba(255, 90, 31, 0.42)' }}>
                     <div className="pl-http-panel-head">
                       <span>POST-FIX RETEST (VERIFIED)</span>
                       <span style={{ color: 'var(--pl-lime)' }}>HTTP 403 FORBIDDEN · PASS</span>

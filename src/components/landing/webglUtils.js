@@ -92,7 +92,7 @@ export function createSoftParticleTexture() {
   const grad = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
   grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
   grad.addColorStop(0.3, 'rgba(215, 255, 80, 0.75)');
-  grad.addColorStop(0.7, 'rgba(200, 255, 26, 0.18)');
+  grad.addColorStop(0.7, 'rgba(255, 90, 31, 0.18)');
   grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, size, size);
@@ -102,7 +102,7 @@ export function createSoftParticleTexture() {
 /**
  * Generates high-res textured forensic glass slab canvases for Section 03 Transformation layers.
  */
-export function createStageSlabCanvas({ tag, title, lines, accent = '#C8FF1A', isRed = false }) {
+export function createStageSlabCanvas({ tag, title, lines, accent = '#ff5a1f', isRed = false }) {
   const canvas = document.createElement('canvas');
   canvas.width = 768;
   canvas.height = 512;
@@ -121,7 +121,7 @@ export function createStageSlabCanvas({ tag, title, lines, accent = '#C8FF1A', i
   sheen.addColorStop(0, 'rgba(255,255,255,0.12)');
   sheen.addColorStop(0.35, 'rgba(255,255,255,0.03)');
   sheen.addColorStop(0.65, 'rgba(255,255,255,0.0)');
-  sheen.addColorStop(1, isRed ? 'rgba(255,59,78,0.14)' : 'rgba(200,255,26,0.16)');
+  sheen.addColorStop(1, isRed ? 'rgba(255,59,78,0.14)' : 'rgba(255, 90, 31,0.16)');
   ctx.fillStyle = sheen;
   roundRect(ctx, 8, 8, 752, 496, 26);
   ctx.fill();
@@ -200,7 +200,7 @@ export function createProofRecordTextureCanvas() {
   const streak2 = ctx.createLinearGradient(680, 0, 1180, 760);
   streak2.addColorStop(0, 'rgba(255, 255, 255, 0)');
   streak2.addColorStop(0.45, 'rgba(255, 255, 255, 0.14)');
-  streak2.addColorStop(0.65, 'rgba(200, 255, 26, 0.08)');
+  streak2.addColorStop(0.65, 'rgba(255, 90, 31, 0.08)');
   streak2.addColorStop(1, 'rgba(255, 255, 255, 0)');
   ctx.fillStyle = streak2;
   ctx.fillRect(0, 0, 1280, 760);
@@ -219,8 +219,8 @@ export function createProofRecordTextureCanvas() {
   ctx.fillRect(0, 640, 1280, 120);
 
   const bottomLime = ctx.createRadialGradient(1080, 700, 10, 1080, 700, 460);
-  bottomLime.addColorStop(0, 'rgba(200, 255, 26, 0.42)');
-  bottomLime.addColorStop(0.55, 'rgba(200, 255, 26, 0.1)');
+  bottomLime.addColorStop(0, 'rgba(255, 90, 31, 0.42)');
+  bottomLime.addColorStop(0.55, 'rgba(255, 90, 31, 0.1)');
   bottomLime.addColorStop(1, 'rgba(0, 0, 0, 0)');
   ctx.fillStyle = bottomLime;
   ctx.fillRect(0, 0, 1280, 760);
@@ -230,8 +230,8 @@ export function createProofRecordTextureCanvas() {
   const borderGrad = ctx.createLinearGradient(0, 0, 1280, 760);
   borderGrad.addColorStop(0, 'rgba(255, 255, 255, 0.88)');
   borderGrad.addColorStop(0.42, 'rgba(244, 241, 234, 0.45)');
-  borderGrad.addColorStop(0.75, 'rgba(200, 255, 26, 0.85)');
-  borderGrad.addColorStop(1, 'rgba(200, 255, 26, 1)');
+  borderGrad.addColorStop(0.75, 'rgba(255, 90, 31, 0.85)');
+  borderGrad.addColorStop(1, 'rgba(255, 90, 31, 1)');
   ctx.strokeStyle = borderGrad;
   ctx.lineWidth = 5;
   roundRect(ctx, 10, 10, 1260, 740, 34);
@@ -252,7 +252,7 @@ export function createProofRecordTextureCanvas() {
   ctx.stroke();
 
   // Header Icon + Title
-  ctx.strokeStyle = '#C8FF1A';
+  ctx.strokeStyle = '#ff5a1f';
   ctx.lineWidth = 2.5;
   ctx.beginPath();
   ctx.arc(76, 58, 17, 0, Math.PI * 2);
@@ -325,7 +325,7 @@ export function createProofRecordTextureCanvas() {
   ctx.fillText('-> 200 OK', 120, 434);
 
   // After (Retest)
-  ctx.fillStyle = '#C8FF1A';
+  ctx.fillStyle = '#ff5a1f';
   ctx.beginPath();
   ctx.arc(68, 524, 7, 0, Math.PI * 2);
   ctx.fill();
@@ -334,8 +334,8 @@ export function createProofRecordTextureCanvas() {
   ctx.font = '500 22px Inter, sans-serif';
   ctx.fillText('After (Retest)', 94, 531);
 
-  ctx.fillStyle = 'rgba(200, 255, 26, 0.11)';
-  ctx.strokeStyle = 'rgba(200, 255, 26, 0.48)';
+  ctx.fillStyle = 'rgba(255, 90, 31, 0.11)';
+  ctx.strokeStyle = 'rgba(255, 90, 31, 0.48)';
   ctx.lineWidth = 1.5;
   roundRect(ctx, 94, 552, 575, 118, 16);
   ctx.fill();
@@ -344,7 +344,7 @@ export function createProofRecordTextureCanvas() {
   ctx.fillStyle = '#F4F1EA';
   ctx.font = '500 21px "JetBrains Mono", monospace';
   ctx.fillText('GET /api/users/1024/profile HTTP/1.1', 120, 600);
-  ctx.fillStyle = '#C8FF1A';
+  ctx.fillStyle = '#ff5a1f';
   ctx.font = '600 22px "JetBrains Mono", monospace';
   ctx.fillText('-> 403 Forbidden', 120, 642);
 
@@ -355,11 +355,11 @@ export function createProofRecordTextureCanvas() {
 
   // Lime hexagon badge
   drawHexagon(ctx, 816, 264, 42);
-  ctx.strokeStyle = '#C8FF1A';
+  ctx.strokeStyle = '#ff5a1f';
   ctx.lineWidth = 4;
   ctx.stroke();
 
-  ctx.fillStyle = '#C8FF1A';
+  ctx.fillStyle = '#ff5a1f';
   ctx.font = '700 62px Inter, sans-serif';
   ctx.fillText('FIXED', 884, 286);
 
@@ -371,7 +371,7 @@ export function createProofRecordTextureCanvas() {
   ];
   checks.forEach((label, idx) => {
     const y = 382 + idx * 54;
-    ctx.strokeStyle = '#C8FF1A';
+    ctx.strokeStyle = '#ff5a1f';
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.arc(782, y - 7, 13, 0, Math.PI * 2);
@@ -397,7 +397,7 @@ export function createProofRecordTextureCanvas() {
 
   // Fingerprint rings
   for (let r = 8; r <= 28; r += 6) {
-    ctx.strokeStyle = r > 18 ? 'rgba(200, 255, 26, 0.85)' : 'rgba(200, 255, 26, 0.55)';
+    ctx.strokeStyle = r > 18 ? 'rgba(255, 90, 31, 0.85)' : 'rgba(255, 90, 31, 0.55)';
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.arc(804, 628, r, -Math.PI * 0.8, Math.PI * 0.85);

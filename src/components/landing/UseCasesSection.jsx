@@ -131,7 +131,7 @@ export default function UseCasesSection({ onExploreDemo }) {
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-            <div style={{ padding: 24, borderRadius: 16, border: '1px solid rgba(200,255,26,0.25)', background: 'rgba(6,8,10,0.88)' }}>
+            <div style={{ padding: 24, borderRadius: 16, border: '1px solid rgba(255, 90, 31,0.25)', background: 'rgba(6,8,10,0.88)' }}>
               <div style={{ fontFamily: 'var(--pl-mono)', fontSize: '0.66rem', letterSpacing: '0.16em', color: 'var(--pl-text-muted)', marginBottom: 6 }}>
                 {active.metricLabel}
               </div>
@@ -157,7 +157,7 @@ export default function UseCasesSection({ onExploreDemo }) {
                     color: 'var(--pl-text-primary)'
                   }}
                 >
-                  <CheckCircle2 size={17} color="#c8ff1a" style={{ flexShrink: 0, marginTop: 3 }} />
+                  <CheckCircle2 size={17} color="#ff5a1f" style={{ flexShrink: 0, marginTop: 3 }} />
                   <span>{pt}</span>
                 </div>
               ))}

@@ -164,7 +164,7 @@ export default function DeveloperExperienceSection({ onNavigateDocs }) {
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
                     <span style={{ fontWeight: 600, fontSize: '0.92rem' }}>{c.label}</span>
-                    <Play size={13} color={isActive ? '#c8ff1a' : '#646a68'} />
+                    <Play size={13} color={isActive ? '#ff5a1f' : '#646a68'} />
                   </div>
                   <div style={{ fontFamily: 'var(--pl-mono)', fontSize: '0.72rem', color: isActive ? 'var(--pl-lime)' : 'var(--pl-text-muted)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                     $ {c.cmd}
@@ -194,7 +194,7 @@ export default function DeveloperExperienceSection({ onNavigateDocs }) {
                   <span />
                 </div>
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                  <Terminal size={13} color="#c8ff1a" />
+                  <Terminal size={13} color="#ff5a1f" />
                   <span>prooflayer-cli — {active.id}</span>
                 </span>
               </div>
@@ -204,7 +204,7 @@ export default function DeveloperExperienceSection({ onNavigateDocs }) {
                 onClick={handleCopy}
                 style={{ background: 'none', border: '1px solid rgba(244,241,234,0.14)', borderRadius: 6, padding: '4px 10px', color: 'var(--pl-warm-white)', fontFamily: 'var(--pl-mono)', fontSize: '0.7rem', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 5 }}
               >
-                {copied ? <Check size={12} color="#c8ff1a" /> : <Copy size={12} />}
+                {copied ? <Check size={12} color="#ff5a1f" /> : <Copy size={12} />}
                 <span>{copied ? 'Copied' : 'Copy Cmd'}</span>
               </button>
             </div>

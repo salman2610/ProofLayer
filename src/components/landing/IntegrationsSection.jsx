@@ -111,11 +111,11 @@ export default function IntegrationsSection({ onNavigateDocs }) {
                       y1="50"
                       x2={node.pos.x}
                       y2={node.pos.y}
-                      stroke={isActive ? '#c8ff1a' : 'rgba(244, 241, 234, 0.22)'}
+                      stroke={isActive ? '#ff5a1f' : 'rgba(244, 241, 234, 0.22)'}
                       strokeWidth={isActive ? '0.5' : '0.25'}
                       className={isActive ? '' : 'pl-dash-animated'}
                     />
-                    <circle r={isActive ? '1.0' : '0.55'} fill={isActive ? '#c8ff1a' : 'rgba(200, 255, 26, 0.55)'}>
+                    <circle r={isActive ? '1.0' : '0.55'} fill={isActive ? '#ff5a1f' : 'rgba(255, 90, 31, 0.55)'}>
                       <animateMotion
                         dur={isActive ? '1.5s' : `${2.6 + idx * 0.35}s`}
                         repeatCount="indefinite"
@@ -129,7 +129,7 @@ export default function IntegrationsSection({ onNavigateDocs }) {
 
             {/* Central ProofLayer Hub */}
             <div className="pl-hub-node">
-              <Layers size={26} color="#c8ff1a" />
+              <Layers size={26} color="#ff5a1f" />
               <span style={{ fontFamily: 'var(--pl-mono)', fontSize: '0.68rem', letterSpacing: '0.12em', color: 'var(--pl-warm-white)' }}>
                 PROOFLAYER
               </span>
@@ -148,7 +148,7 @@ export default function IntegrationsSection({ onNavigateDocs }) {
                   className={`pl-integration-node ${isSelected ? 'is-selected' : ''}`}
                   style={{ left: `${node.pos.x}%`, top: `${node.pos.y}%` }}
                 >
-                  <Icon size={16} color={isSelected ? '#c8ff1a' : '#ece9e2'} />
+                  <Icon size={16} color={isSelected ? '#ff5a1f' : '#ece9e2'} />
                   <span style={{ fontFamily: 'var(--pl-mono)', fontSize: '0.74rem', whiteSpace: 'nowrap' }}>
                     {node.name}
                   </span>
@@ -164,14 +164,14 @@ export default function IntegrationsSection({ onNavigateDocs }) {
                 <span style={{ fontFamily: 'var(--pl-mono)', fontSize: '0.7rem', letterSpacing: '0.14em', color: 'var(--pl-lime)' }}>
                   {selected.category.toUpperCase()} · {selected.direction.toUpperCase()}
                 </span>
-                <span style={{ fontFamily: 'var(--pl-mono)', fontSize: '0.66rem', padding: '3px 8px', borderRadius: 999, background: 'rgba(200,255,26,0.12)', color: 'var(--pl-lime)', border: '1px solid rgba(200,255,26,0.35)' }}>
+                <span style={{ fontFamily: 'var(--pl-mono)', fontSize: '0.66rem', padding: '3px 8px', borderRadius: 999, background: 'rgba(255, 90, 31,0.12)', color: 'var(--pl-lime)', border: '1px solid rgba(255, 90, 31,0.35)' }}>
                   {selected.status}
                 </span>
               </div>
 
               <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 14 }}>
-                <div style={{ width: 42, height: 42, borderRadius: 10, background: 'rgba(200,255,26,0.1)', border: '1px solid rgba(200,255,26,0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <SelectedIcon size={20} color="#c8ff1a" />
+                <div style={{ width: 42, height: 42, borderRadius: 10, background: 'rgba(255, 90, 31,0.1)', border: '1px solid rgba(255, 90, 31,0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <SelectedIcon size={20} color="#ff5a1f" />
                 </div>
                 <h3 className="pl-display-serif" style={{ fontSize: '2.1rem' }}>
                   {selected.name}
